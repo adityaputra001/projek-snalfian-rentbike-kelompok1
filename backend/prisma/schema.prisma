@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MotorcycleStatus {
+  AVAILABLE
+  RENTED
+  BOOKED
+  MAINTENANCE
+  INACTIVE
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+model Location {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  address     String
+  motorcycles Motorcycle[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Motorcycle {
+  id           Int              @id @default(autoincrement())
+  name         String
+  brand        String
+  model        String
+  category     String?
+  year         Int?
+  engineCc     Int
+  code         String?          @unique
+  pricePerDay  Decimal          @db.Decimal(12, 2)
+  weekendPrice Decimal?         @db.Decimal(12, 2)
+  deposit      Decimal?         @db.Decimal(12, 2)
+  description  String?
+  imageUrl     String?
+  usageMode    String?
+  serviceArea  String?
+  note         String?
+  status       MotorcycleStatus @default(AVAILABLE)
+  locationId   Int
+  location     Location         @relation(fields: [locationId], references: [id])
+  bookings     Booking[]
+  images       MotorcycleImage[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model MotorcycleImage {
+  id           Int        @id @default(autoincrement())
+  motorcycleId Int
+  imageUrl     String
+  isCover      Boolean    @default(false)
+  sortOrder    Int        @default(0)
+  createdAt    DateTime   @default(now())
+  motorcycle   Motorcycle @relation(fields: [motorcycleId], references: [id], onDelete: Cascade)
+}
+
+model Customer {
+  id        Int       @id @default(autoincrement())
+  fullName  String
+  phone     String
+  email     String?   @unique
+  birthDate DateTime?
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Booking {
+  id           Int           @id @default(autoincrement())
+  customerId   Int
+  motorcycleId Int
+  startDate    DateTime
+  endDate      DateTime
+  status       BookingStatus @default(PENDING)
+  totalPrice   Decimal       @db.Decimal(12, 2)
+  customer     Customer      @relation(fields: [customerId], references: [id])
+  motorcycle   Motorcycle    @relation(fields: [motorcycleId], references: [id])
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}

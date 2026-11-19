@@ -9,3 +9,4 @@ uploads/
 *.key
 *.p12
 *.pfx
+backend/.admin-initial.local

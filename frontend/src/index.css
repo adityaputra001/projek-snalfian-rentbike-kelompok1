@@ -6,11 +6,11 @@
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --color-background: #f5f5f5;
   --color-foreground: #0a0a0a;
-  --color-primary: #22c55e;
-  --color-primary-foreground: #0a0a0a;
+  --color-primary: #166534;
+  --color-primary-foreground: #ffffff;
   --color-border: #e5e5e5;
   --color-muted: #f5f5f5;
-  --color-ring: #22c55e;
+  --color-ring: #166534;
 }
 
 * {
@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -35,4 +36,44 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+@layer base {
+  a[href], button:not(:disabled), select:not(:disabled), summary,
+  input[type='checkbox']:not(:disabled), input[type='radio']:not(:disabled) {
+    cursor: pointer;
+  }
+  :disabled { cursor: not-allowed; }
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid #166534;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+  input::placeholder, textarea::placeholder { color: #737373; }
+  input, select, textarea { scroll-margin-block: 6rem; }
+  a:active, button:active { opacity: .85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']), select, textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-gallery-photo { animation: home-photo-in 250ms ease-out; }
+}
+
+@keyframes home-photo-in {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }

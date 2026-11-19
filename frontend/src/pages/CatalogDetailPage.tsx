@@ -3,23 +3,25 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
-  Bike,
   CalendarDays,
   Gauge,
   ImageIcon,
   MapPin,
   Pencil,
-  Tag,
 } from 'lucide-react'
 import { CatalogSection } from '@/components/catalog/CatalogSection'
 import { AvailabilityBadge } from '@/components/catalog/AvailabilityBadge'
+import { UnitInquiry } from '@/components/catalog/UnitInquiry'
 import { Button } from '@/components/ui/button'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { cn } from '@/lib/utils'
 import { getMotorcycleCatalogs } from '@/services/motorcycleApi'
+import { useAdmin } from '@/auth/adminContext'
 
 export function CatalogDetailPage() {
   const { t } = useLanguage()
+  const { user } = useAdmin()
+  const isAdmin = Boolean(user && !user.mustChangePassword)
   const navigate = useNavigate()
   const { id } = useParams()
   const catalogId = id ? Number(id) : null
@@ -35,6 +37,8 @@ export function CatalogDetailPage() {
     let isMounted = true
 
     async function loadCatalog() {
+      setCatalog(null)
+      setError('')
       if (!catalogId) {
         setError('Catalog tidak ditemukan.')
         setIsLoading(false)
@@ -114,9 +118,9 @@ export function CatalogDetailPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#15803d]">
               {t("Vehicle Detail")}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-normal text-[#0a0a0a]">
-              {catalog?.name || t("Motorcycle Catalog")}
-            </h2>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#0a0a0a]">
+              {catalog?.apiId === catalogId ? catalog.name : t("Motorcycle Catalog")}
+            </h1>
             <p className="mt-3 text-sm leading-6 text-neutral-500">
               {t("Lihat informasi kendaraan, harga sewa, area pemakaian, dan foto unit sebelum melanjutkan proses rental.")}
             </p>
@@ -131,7 +135,7 @@ export function CatalogDetailPage() {
               <ArrowLeft className="size-4" aria-hidden="true" />
               {t("Back")}
             </Button>
-            {catalog?.apiId ? (
+            {isAdmin && catalog?.apiId === catalogId && catalog?.apiId ? (
               <Button
                 type="button"
                 className="bg-[#22c55e] text-[#0a0a0a] hover:bg-[#16a34a]"
@@ -157,7 +161,7 @@ export function CatalogDetailPage() {
         </div>
       ) : null}
 
-      {catalog ? (
+      {catalog && catalog.apiId === catalogId && !isLoading ? (
         <>
           <section className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
             <div className="space-y-4">
@@ -169,6 +173,9 @@ export function CatalogDetailPage() {
                   <img
                     src={activeImage}
                     alt={catalog.name}
+                    width="960"
+                    height="720"
+                    fetchPriority="high"
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -200,6 +207,7 @@ export function CatalogDetailPage() {
                       type="button"
                       key={image}
                       aria-label={t('Select photo', { number: index + 1, name: catalog.name })}
+                      aria-pressed={index === activeImageIndex}
                       className={cn(
                         'overflow-hidden rounded-lg border bg-white transition',
                         index === activeImageIndex
@@ -212,6 +220,9 @@ export function CatalogDetailPage() {
                       <img
                         src={image}
                         alt={`${catalog.name} ${index + 1}`}
+                        width="160"
+                        height="120"
+                        loading="lazy"
                         className="h-full w-full object-cover"
                       />
                     </button>
@@ -222,14 +233,8 @@ export function CatalogDetailPage() {
 
             <div className="space-y-4">
               <div className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
-                <h3 className="text-2xl font-semibold tracking-normal text-[#0a0a0a]">
-                  {catalog.name}
-                </h3>
+                <h2 className="text-base font-semibold text-neutral-950">{t('Unit availability')}</h2>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-600">
-                    <Tag className="size-3.5" aria-hidden="true" />
-                    {catalog.code}
-                  </span>
                   <AvailabilityBadge status={catalog.status} />
                 </div>
               </div>
@@ -241,10 +246,9 @@ export function CatalogDetailPage() {
                   value={catalog.weekdayPrice}
                 />
                 <InfoCard
-                  icon={<Bike className="size-4" aria-hidden="true" />}
+                  icon={<CalendarDays className="size-4" aria-hidden="true" />}
                   label={t("Jumat - Minggu")}
                   value={catalog.weekendPrice}
-                  accent
                 />
                 <InfoCard
                   icon={<Gauge className="size-4" aria-hidden="true" />}
@@ -258,11 +262,13 @@ export function CatalogDetailPage() {
                 />
               </div>
 
+              <UnitInquiry motorcycle={catalog} />
+
               <div className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
-                <h4 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#15803d]">
+                <h2 className="text-base font-semibold text-neutral-950">
                   {t("Detail Informasi")}
-                </h4>
-                <div className="mt-4 space-y-2 border-l-2 border-[#22c55e] pl-3 text-sm leading-6 text-neutral-600">
+                </h2>
+                <div className="mt-4 space-y-3 text-sm leading-6 text-neutral-600">
                   {catalog.description.length ? (
                     catalog.description.map((description) => (
                       <p key={description}>{description}</p>
@@ -281,7 +287,7 @@ export function CatalogDetailPage() {
               description={t("Pilihan lain dari kategori yang sama atau unit lain yang mungkin cocok untuk kebutuhan rental.")}
               motorcycles={relatedCatalogs}
               onViewDetail={openCatalogDetail}
-              onEdit={openEditCatalog}
+              onEdit={isAdmin ? openEditCatalog : undefined}
             />
           ) : null}
         </>

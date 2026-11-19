@@ -3,19 +3,25 @@ import {
   type ChangeEvent,
   type FormEvent,
   useEffect,
+  useId,
   useRef,
+  useMemo,
   useState,
 } from 'react'
 import { ImagePlus, Save, Star, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   createMotorcycleCatalog,
+  getMotorcycleCatalogs,
+  getMotorcycleModelReferences,
   type NewMotorcycleCatalogPayload,
   updateMotorcycleCatalog,
 } from '@/services/motorcycleApi'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { cn } from '@/lib/utils'
 import { motorcycleStatuses } from '@/data/motorcycleStatus'
+import { applyModelReference, buildModelReferences, findModelReference, getModelVariantLabel, normalizeModel } from '@/data/motorcycleModels'
+import type { AutoValues, MotorcycleModelReference } from '@/data/motorcycleModels'
 
 type NewCatalogFormProps = {
   catalog?: CatalogMotorcycle | null
@@ -88,6 +94,16 @@ export function NewCatalogForm({
   const { t } = useLanguage()
   const isEditMode = Boolean(catalog?.apiId)
   const [form, setForm] = useState(() => getInitialForm(catalog))
+  const [savedCatalogs, setSavedCatalogs] = useState<CatalogMotorcycle[]>([])
+  const [manufacturerModels, setManufacturerModels] = useState<MotorcycleModelReference[]>([])
+  const [referenceLoadFailed, setReferenceLoadFailed] = useState(false)
+  const [selectedReference, setSelectedReference] = useState<MotorcycleModelReference | null>(null)
+  const autoValues = useRef<AutoValues>({})
+  const references = useMemo(() => buildModelReferences(savedCatalogs, manufacturerModels), [savedCatalogs, manufacturerModels])
+  const modelQuery = normalizeModel(form.model)
+  const suggestions = modelQuery.length >= 2 ? references.filter(reference =>
+    [reference.brand + reference.model, reference.model, ...reference.aliases].some(value => normalizeModel(value).includes(modelQuery)),
+  ) : []
   const [existingImages, setExistingImages] = useState<ExistingImage[]>(() =>
     catalog?.imageItems?.map((image) => ({ ...image })) || [],
   )
@@ -103,6 +119,28 @@ export function NewCatalogForm({
   const [error, setError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const imagesRef = useRef<SelectedImage[]>([])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    getMotorcycleCatalogs(controller.signal).then(catalogs => {
+      if (!controller.signal.aborted) setSavedCatalogs(catalogs)
+    }).catch(() => {
+      if (!controller.signal.aborted) setReferenceLoadFailed(true)
+    })
+    getMotorcycleModelReferences(controller.signal).then(models => {
+      if (!controller.signal.aborted) setManufacturerModels(models)
+    }).catch(() => {
+      if (!controller.signal.aborted) setReferenceLoadFailed(true)
+    })
+    return () => controller.abort()
+  }, [])
+
+  function updateModel(value: string, reference = findModelReference(references, value)) {
+    const result = applyModelReference(form, value, reference, autoValues.current)
+    autoValues.current = result.auto
+    setForm(result.form)
+    setSelectedReference(reference)
+  }
 
   useEffect(() => {
     imagesRef.current = images
@@ -223,6 +261,7 @@ export function NewCatalogForm({
 
     const payload: NewMotorcycleCatalogPayload = {
       ...form,
+      model: selectedReference?.model || form.model,
       coverIndex,
       images: images.map((image) => image.file),
       keepImageIds: existingImages.map((image) => image.id),
@@ -252,9 +291,9 @@ export function NewCatalogForm({
     <section className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
       <div className="flex flex-col gap-3 border-b border-neutral-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-semibold tracking-normal text-[#0a0a0a]">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#0a0a0a]">
             {isEditMode ? t("Edit Motorcycle Catalog") : t("New Motorcycle Catalog")}
-          </h2>
+          </h1>
           <p className="mt-2 text-sm leading-6 text-neutral-500">
             {isEditMode
               ? t("Perbaiki data katalog motor yang sudah tersimpan di database.")
@@ -273,88 +312,114 @@ export function NewCatalogForm({
       </div>
 
       <form noValidate className="mt-6 space-y-6" onSubmit={handleSubmit}>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="space-y-3 rounded-lg border border-green-100 bg-green-50/50 p-4 sm:p-5">
+          <Field
+            label={t('Model')}
+            value={form.model}
+            placeholder={t('Model autofill placeholder')}
+            onChange={updateModel}
+          />
+          <p className="text-sm leading-6 text-neutral-600">{t('Model autofill help')}</p>
+          {suggestions.length > 0 ? (
+            <ul aria-label={t('Model suggestions')} className="grid max-h-72 gap-2 overflow-y-auto p-1 sm:grid-cols-2">
+              {suggestions.map(reference => (
+                <li key={reference.id}>
+                  <button type="button" aria-pressed={selectedReference?.id === reference.id} onClick={() => updateModel(reference.model, reference)} className={cn('flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border bg-white px-3 py-2.5 text-left text-sm transition hover:border-green-500 focus-visible:outline-2 focus-visible:outline-green-500', selectedReference?.id === reference.id ? 'border-green-500 bg-green-50 text-green-900' : 'border-neutral-200 text-neutral-800')}>
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{reference.brand} {reference.model}</span>
+                      {getModelVariantLabel(reference) ? <span className="mt-0.5 block text-xs text-neutral-500">{getModelVariantLabel(reference)}</span> : null}
+                    </span>
+                    <span className="shrink-0 rounded-md bg-neutral-100 px-2 py-1 text-xs font-medium tabular-nums text-neutral-600">{reference.engineCc} CC</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {selectedReference ? (
+            <p role="status" className="text-sm leading-6 text-[#15803d]">
+              {t('Model autofilled', { brand: selectedReference.brand, cc: selectedReference.engineCc })}{' '}
+              {getModelVariantLabel(selectedReference) ? <span>{getModelVariantLabel(selectedReference)}{' '}</span> : null}
+              <a href={selectedReference.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">{t(selectedReference.source === 'manufacturer' ? 'Manufacturer reference' : 'Saved catalog reference')}</a>
+            </p>
+          ) : null}
+          {referenceLoadFailed ? <p className="text-xs leading-6 text-neutral-500">{t('Catalog references unavailable')}</p> : null}
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
           <label className="block space-y-2">
             <span className="text-sm font-semibold text-[#0a0a0a]">{t('Unit availability')}</span>
-            <select value={form.status} onChange={event => updateField('status', event.target.value)} className="h-11 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20">
+            <select name="status" value={form.status} onChange={event => updateField('status', event.target.value)} className="h-11 w-full rounded-lg border border-neutral-500 bg-white px-3 text-sm">
               {motorcycleStatuses.map(status => <option key={status} value={status}>{t(`Availability ${status}`)}</option>)}
             </select>
           </label>
           <Field
             label={t("Nama / Judul Motor")}
             value={form.name}
-            placeholder="XMAX TECHMAX 250 ABS 2026"
+            placeholder=""
             onChange={(value) => updateField('name', value)}
           />
           <Field
             label={t("Kode Unit")}
             value={form.code}
-            placeholder="VBQ"
+            placeholder=""
             onChange={(value) => updateField('code', value)}
           />
           <Field
             label={t("Kategori Catalog")}
             value={form.category}
-            placeholder="XMAX / DUCATI / ZX"
+            placeholder=""
             onChange={(value) => updateField('category', value.toUpperCase())}
           />
           <Field
             label={t("Brand")}
             value={form.brand}
-            placeholder="Yamaha"
+            placeholder=""
             onChange={(value) => updateField('brand', value)}
-          />
-          <Field
-            label={t("Model")}
-            value={form.model}
-            placeholder="XMAX"
-            onChange={(value) => updateField('model', value)}
           />
           <Field
             label={t("Tahun")}
             value={form.year}
-            placeholder="2026"
+            placeholder=""
             type="number"
             onChange={(value) => updateField('year', value)}
           />
           <Field
             label={t("CC / Kapasitas Mesin")}
             value={form.engineCc}
-            placeholder="250"
+            placeholder=""
             type="number"
             onChange={(value) => updateField('engineCc', value)}
           />
           <Field
             label={t("Harga Senin - Kamis")}
             value={form.pricePerDay}
-            placeholder="500000"
+            placeholder=""
             type="number"
             onChange={(value) => updateField('pricePerDay', value)}
           />
           <Field
             label={t("Harga Jumat - Minggu")}
             value={form.weekendPrice}
-            placeholder="500000"
+            placeholder=""
             type="number"
             onChange={(value) => updateField('weekendPrice', value)}
           />
           <Field
             label={t("Deposit")}
             value={form.deposit}
-            placeholder="1000000"
+            placeholder=""
             type="number"
             onChange={(value) => updateField('deposit', value)}
           />
           <Field
             label={t("Mode / Kategori Penggunaan")}
             value={form.usageMode}
-            placeholder={t("MODIF PROPER TOURING")}
+            placeholder={t("")}
             onChange={(value) => updateField('usageMode', value)}
           />
           <Field
             label={t("Area Pemakaian")}
             value={form.serviceArea}
-            placeholder={t("KHUSUS PAKAI JAKARTA - TANGERANG")}
+            placeholder={t("")}
             onChange={(value) => updateField('serviceArea', value)}
           />
         </div>
@@ -362,7 +427,7 @@ export function NewCatalogForm({
         <TextAreaField
           label={t("Deskripsi Motor")}
           value={form.description}
-          placeholder={t("Tulis deskripsi singkat motor.")}
+          placeholder={t("deskripsi motor.")}
           onChange={(value) => updateField('description', value)}
         />
         <TextAreaField
@@ -513,7 +578,7 @@ export function NewCatalogForm({
         </div>
 
         {error ? (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {t(error)}
           </div>
         ) : null}
@@ -530,7 +595,7 @@ export function NewCatalogForm({
           <Button
             type="submit"
             disabled={isSaving}
-            className="bg-[#22c55e] text-[#0a0a0a] hover:bg-[#16a34a]"
+            className="px-5"
           >
             <Save className="size-4" aria-hidden="true" />
             {isSaving
@@ -560,16 +625,18 @@ function Field({
   type = 'text',
   onChange,
 }: FieldProps) {
+  const fieldId = useId()
   return (
     <label className="block space-y-2">
       <span className="text-sm font-semibold text-[#0a0a0a]">{label}</span>
       <input
+        id={fieldId}
         type={type}
         min={type === 'number' ? 0 : undefined}
         step={type === 'number' ? 'any' : undefined}
         value={value}
         placeholder={placeholder}
-        className="h-11 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm text-[#0a0a0a] outline-none transition placeholder:text-neutral-400 focus:border-[#22c55e] focus:ring-2 focus:ring-[#22c55e]/20"
+        className="h-11 w-full rounded-lg border border-neutral-500 bg-white px-3 text-sm text-neutral-950 placeholder:text-neutral-500"
         onChange={(event) => onChange(event.target.value)}
       />
     </label>
@@ -584,14 +651,16 @@ function TextAreaField({
   placeholder,
   onChange,
 }: TextAreaFieldProps) {
+  const fieldId = useId()
   return (
     <label className="block space-y-2">
       <span className="text-sm font-semibold text-[#0a0a0a]">{label}</span>
       <textarea
+        id={fieldId}
         value={value}
         placeholder={placeholder}
         rows={4}
-        className="w-full resize-y rounded-lg border border-neutral-200 bg-white px-3 py-3 text-sm leading-6 text-[#0a0a0a] outline-none transition placeholder:text-neutral-400 focus:border-[#22c55e] focus:ring-2 focus:ring-[#22c55e]/20"
+        className="w-full resize-y rounded-lg border border-neutral-500 bg-white px-3 py-3 text-sm leading-6 text-neutral-950 placeholder:text-neutral-500"
         onChange={(event) => onChange(event.target.value)}
       />
     </label>

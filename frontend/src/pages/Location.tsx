@@ -1,154 +1,53 @@
+import { useState } from 'react'
+import { Copy, MessageCircle, Navigation } from 'lucide-react'
 import { useLanguage } from '@/i18n/languageContext'
-import {
-  ArrowUpRight,
-  Clock,
-  Copy,
-  MapPin,
-  Navigation,
-  Route,
-  MessageCircle,
-} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
+import { PageHeading } from '@/components/layout/PageHeading'
 import { rentalInformation } from '@/data/rentalInformation'
 import { cn } from '@/lib/utils'
 
 export function Location() {
   const { t } = useLanguage()
-  const latitude = '-6.155460195913338'
-  const longitude = '106.5510140161736'
-  const coordinates = `${latitude}, ${longitude}`
-  const mapsUrl =
-    'https://www.google.com/maps/place/Snalfiann+Rentbike+(Sewa+Motor+Tangerang)/@-6.1562675,106.5479105,16.25z/data=!4m6!3m5!1s0x2e69fff1c9ce3a7f:0x9e018c74219d1895!8m2!3d-6.1556784!4d106.5510633!16s%2Fg%2F11p5rkkw33?entry=ttu'
-  const embedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=17&output=embed`
+  const [copyMessage, setCopyMessage] = useState('')
+  const coordinates = '-6.155460195913338, 106.5510140161736'
+  const mapsUrl = 'https://www.google.com/maps/place/Snalfiann+Rentbike+(Sewa+Motor+Tangerang)/@-6.1562675,106.5479105,16.25z/data=!4m6!3m5!1s0x2e69fff1c9ce3a7f:0x9e018c74219d1895!8m2!3d-6.1556784!4d106.5510633!16s%2Fg%2F11p5rkkw33?entry=ttu'
+  const embedUrl = `https://www.google.com/maps?q=${coordinates.replace(' ', '')}&z=17&output=embed`
 
   async function copyCoordinates() {
-    await navigator.clipboard.writeText(coordinates)
+    try {
+      await navigator.clipboard.writeText(coordinates)
+      setCopyMessage('Coordinates copied')
+    } catch { setCopyMessage('Coordinates copy failed') }
   }
 
   return (
-    <div className="space-y-6">
-      <section className="overflow-hidden rounded-lg border border-neutral-200 bg-[#0a0a0a] text-white shadow-sm">
-        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(420px,1.1fr)] lg:p-10">
-          <div className="flex flex-col justify-between gap-8">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#22c55e]">
-                {t("Rental Location")}
-              </p>
-              <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-normal sm:text-5xl">
-                Snalfiann Rentbike Tangerang
-              </h2>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-300">
-                {t("Gunakan peta interaktif untuk melihat titik rental, memperbesar area sekitar, atau membuka rute langsung melalui Google Maps.")}
-              </p>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <InfoBox
-                icon={<MapPin className="size-4" aria-hidden="true" />}
-                label={t("Area")}
-                value="Tangerang"
-              />
-              <InfoBox
-                icon={<Navigation className="size-4" aria-hidden="true" />}
-                label={t("Koordinat")}
-                value={coordinates}
-              />
-              <InfoBox
-                icon={<Route className="size-4" aria-hidden="true" />}
-                label={t("Akses")}
-                value={t("Buka rute via Maps")}
-              />
-              <InfoBox
-                icon={<Clock className="size-4" aria-hidden="true" />}
-                label={t('Operating hours')}
-                value={`${rentalInformation.openingTime} – ${rentalInformation.closingTime} WIB`}
-              />
-            </div>
+    <div className="space-y-6 sm:space-y-8">
+      <PageHeading title={t('Rental Location')} description={t('Gunakan peta interaktif untuk melihat titik rental, memperbesar area sekitar, atau membuka rute langsung melalui Google Maps.')} />
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+        <div className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-semibold tracking-tight">Snalfiann Rentbike Tangerang</h2>
+          <h3 className="mt-6 text-sm font-semibold">{t('Full address')}</h3>
+          <address className="mt-2 text-sm not-italic leading-7 text-neutral-600">{rentalInformation.address}</address>
+          <dl className="mt-6 grid gap-5 border-t border-neutral-200 pt-5 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div><dt className="text-neutral-600">{t('Operating hours')}</dt><dd className="mt-1 font-semibold">{rentalInformation.openingTime} - {rentalInformation.closingTime} WIB</dd></div>
+            <div><dt className="text-neutral-600">{t('Area Pemakaian')}</dt><dd className="mt-1 font-semibold">{rentalInformation.serviceArea}</dd></div>
+          </dl>
+          <div className="mt-6 flex flex-col gap-3">
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), 'w-full')}><Navigation className="size-4" aria-hidden="true" />{t('Buka Google Maps')}</a>
+            <a href={rentalInformation.whatsappUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: 'outline' }), 'w-full border-neutral-400 bg-white')}><MessageCircle className="size-4" aria-hidden="true" />{t('Contact via WhatsApp')}</a>
           </div>
-
-          <div className="overflow-hidden rounded-lg border border-white/10 bg-white shadow-lg">
-            <iframe
-              title={t("Lokasi Snalfiann Rentbike Tangerang")}
-              src={embedUrl}
-              className="h-[420px] w-full border-0"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          <details className="mt-6 border-t border-neutral-200 pt-2">
+            <summary className="min-h-11 py-3 text-sm font-medium">{t('Koordinat')}</summary>
+            <p className="mt-2 break-words text-sm leading-6 text-neutral-600">{coordinates}</p>
+            <Button type="button" variant="outline" className="mt-3 border-neutral-400 bg-white" onClick={() => void copyCoordinates()}><Copy className="size-4" aria-hidden="true" />{t('Salin Koordinat')}</Button>
+          </details>
+          {copyMessage ? <p role="status" className="mt-3 text-sm leading-6 text-neutral-700">{t(copyMessage)}</p> : null}
+        </div>
+        <div className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white">
+          <iframe title={t('Lokasi Snalfiann Rentbike Tangerang')} src={embedUrl} width="800" height="600" className="h-80 w-full border-0 sm:h-[420px] lg:h-full lg:min-h-[420px]" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </section>
-
-      <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <div className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
-          <div className="flex items-start gap-3">
-            <div className="grid size-10 place-items-center rounded-lg bg-[#22c55e]/10 text-[#15803d]">
-              <MapPin className="size-5" aria-hidden="true" />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold tracking-normal text-[#0a0a0a]">
-                {t("Snalfiann Rentbike (Sewa Motor Tangerang)")}
-              </h3>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#15803d]">{t('Full address')}</p>
-              <address className="mt-1 max-w-2xl text-sm not-italic leading-7 text-neutral-700">
-                {rentalInformation.address}
-              </address>
-              <p className="mt-2 text-sm leading-6 text-neutral-500">
-                {t("Koordinat titik rental:")} {coordinates}{t(". Pastikan cek rute dan kondisi perjalanan sebelum datang ke lokasi.")}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:flex-row lg:flex-col">
-          <a
-            href={rentalInformation.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants({ variant: 'outline' }), 'h-11 border-neutral-200 bg-white')}
-          >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            {t('Contact via WhatsApp')}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-          <Button
-            type="button"
-            className="h-11 bg-[#22c55e] text-[#0a0a0a] hover:bg-[#16a34a]"
-            onClick={() => window.open(mapsUrl, '_blank', 'noopener,noreferrer')}
-          >
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-            {t("Buka Google Maps")}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 border-neutral-200 bg-white"
-            onClick={copyCoordinates}
-          >
-            <Copy className="size-4" aria-hidden="true" />
-            {t("Salin Koordinat")}
-          </Button>
-        </div>
-      </section>
-    </div>
-  )
-}
-
-type InfoBoxProps = {
-  icon: React.ReactNode
-  label: string
-  value: string
-}
-
-function InfoBox({ icon, label, value }: InfoBoxProps) {
-  return (
-    <div className="rounded-lg border border-white/10 bg-white/10 p-4 backdrop-blur">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase text-[#22c55e]">
-        {icon}
-        <span>{label}</span>
-      </div>
-      <p className="mt-2 break-words text-sm font-semibold text-white">{value}</p>
     </div>
   )
 }

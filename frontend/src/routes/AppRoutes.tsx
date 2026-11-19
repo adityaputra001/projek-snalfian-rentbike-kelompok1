@@ -6,16 +6,24 @@ import { Dashboard } from '@/pages/Dashboard'
 import { Information } from '@/pages/Information'
 import { Location } from '@/pages/Location'
 import { Motor } from '@/pages/Motor'
+import { AdminProvider } from '@/auth/AdminProvider'
+import { RequireAdmin } from '@/auth/RequireAdmin'
+import { AdminLogin } from '@/pages/AdminLogin'
 
 export function AppRoutes() {
   return (
+    <AdminProvider>
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<Dashboard />} />
         <Route path="motor" element={<Motor />} />
         <Route path="motor/:id" element={<CatalogDetailPage />} />
-        <Route path="motor/new" element={<CatalogFormPage />} />
-        <Route path="motor/:id/edit" element={<CatalogFormPage />} />
+        <Route element={<RequireAdmin />}>
+          <Route path="motor/new" element={<CatalogFormPage />} />
+          <Route path="motor/:id/edit" element={<CatalogFormPage />} />
+        </Route>
+        <Route path="admin/login" element={<AdminLogin />} />
+        <Route path="admin/password" element={<AdminLogin passwordChange />} />
         <Route path="availability" element={<Navigate to="/motor" replace />} />
         <Route path="booking" element={<Navigate to="/motor" replace />} />
         <Route path="booking-status" element={<Navigate to="/motor" replace />} />
@@ -24,5 +32,6 @@ export function AppRoutes() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </AdminProvider>
   )
 }

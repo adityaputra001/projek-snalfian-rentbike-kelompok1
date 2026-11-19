@@ -14,10 +14,10 @@ export const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-8 gap-1.5 px-2.5',
-        sm: 'h-7 gap-1 px-2.5 text-[0.8rem]',
-        lg: 'h-9 gap-1.5 px-2.5',
-        icon: 'size-8',
+        default: 'min-h-11 gap-2 px-4',
+        sm: 'min-h-11 gap-1.5 px-3 text-sm',
+        lg: 'min-h-12 gap-2 px-5',
+        icon: 'size-11',
       },
     },
     defaultVariants: {

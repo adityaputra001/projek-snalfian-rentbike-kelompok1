@@ -3,8 +3,8 @@
 export const rentalInformation = {
   documents: ['KTP', 'KK', 'SIM C', 'NPWP'],
   typicalDeposit: 1_000_000,
-  serviceArea: 'JABODETABEK',
-  address: 'Ruko Union Bumiindah Tahap 4 Blok RPR 04, Sukamantri, Kec. Ps. Kemis, Kabupaten Tangerang, Banten 15560, Indonesia',
+  serviceArea: 'Jakarta - Tangerang',
+  address: 'Ruko Union Bumiindah Blok RPR 04, Sukamantri, Kec. Ps. Kemis, Kabupaten Tangerang, Banten 15560, Indonesia',
   openingTime: '08.00',
   closingTime: '22.00',
   phone: '085212003338',

@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 
 test('language dictionaries, saved preference and rendered pages match both languages', async t => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   try {
     const { translate, messages } = await server.ssrLoadModule('/src/i18n/messages.ts')
@@ -14,6 +14,11 @@ test('language dictionaries, saved preference and rendered pages match both lang
     const { AppRoutes } = await server.ssrLoadModule('/src/routes/AppRoutes.tsx')
     const { mapApiMotorcycleToCatalog } = await server.ssrLoadModule('/src/services/motorcycleApi.ts')
     const { CatalogCard } = await server.ssrLoadModule('/src/components/catalog/CatalogCard.tsx')
+    const { UnitInquiry } = await server.ssrLoadModule('/src/components/catalog/UnitInquiry.tsx')
+    const { NewCatalogForm } = await server.ssrLoadModule('/src/components/catalog/NewCatalogForm.tsx')
+    const { AdminContext } = await server.ssrLoadModule('/src/auth/adminContext.ts')
+    const { AdminLogin } = await server.ssrLoadModule('/src/pages/AdminLogin.tsx')
+    const { Motor } = await server.ssrLoadModule('/src/pages/Motor.tsx')
     const { filterCatalogs } = await server.ssrLoadModule('/src/lib/filterCatalogs.ts')
     const fixture = { id: 1, name: 'Test Motorcycle', brand: 'Test', model: 'Test', code: 'TEST', category: 'TEST', images: [], pricePerDay: 100000, weekendPrice: 150000, deposit: null }
     const sampleCatalogs = [
@@ -42,8 +47,25 @@ test('language dictionaries, saved preference and rendered pages match both lang
       return renderToStaticMarkup(createElement(LanguageProvider, null,
         createElement(MemoryRouter, { initialEntries: [route] }, createElement(AppRoutes))))
     }
+    const noAction = async () => {}
+    function renderForm(savedLanguage) {
+      Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => savedLanguage } })
+      return renderToStaticMarkup(createElement(LanguageProvider, null, createElement(NewCatalogForm, { onCancel() {}, onSaved() {} })))
+    }
     for (const language of ['id', 'en']) {
       const english = language === 'en'
+      Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => language } })
+      const inquiryUnit = { name: 'ZX25RR & XMAX #1', code: 'UNIT / 01 + A' }
+      const inquiry = renderToStaticMarkup(createElement(LanguageProvider, null, createElement(UnitInquiry, { motorcycle: inquiryUnit })))
+      assert.ok(inquiry.includes(english ? 'Ask about this unit' : 'Tanya unit ini'))
+      const inquiryUrl = new URL(inquiry.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&'))
+      assert.equal(inquiryUrl.origin, 'https://wa.me')
+      assert.equal(inquiryUrl.pathname, '/6285212003338')
+      assert.equal(inquiryUrl.searchParams.size, 1, 'unit text must not inject extra URL parameters')
+      const inquiryMessage = inquiryUrl.searchParams.get('text')
+      assert.ok(inquiryMessage.includes(inquiryUnit.name))
+      assert.ok(inquiryMessage.includes(inquiryUnit.code))
+      assert.ok(inquiryMessage.includes(english ? 'rental dates' : 'tanggal sewa'))
       for (const [status, label] of [['AVAILABLE', english ? 'Available' : 'Tersedia'], ['BOOKED', english ? 'Booked' : 'Sudah Dipesan'], ['RENTED', english ? 'Currently Rented' : 'Sedang Disewa'], ['MAINTENANCE', english ? 'Under Maintenance' : 'Dalam Perawatan'], ['INACTIVE', english ? 'Inactive' : 'Nonaktif'], ['UNRECOGNIZED', english ? 'Status Unknown' : 'Status Belum Diketahui']]) {
         Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => language } })
         const motorcycle = mapApiMotorcycleToCatalog({ ...fixture, status })
@@ -52,9 +74,9 @@ test('language dictionaries, saved preference and rendered pages match both lang
         if (status === 'UNRECOGNIZED') assert.equal(motorcycle.status, null)
       }
       const cases = [
-        ['/', english ? 'Find your motorcycle for every journey.' : 'Temukan motor pilihan untuk setiap perjalanan.'],
+        ['/', english ? 'Your next ride starts here.' : 'Motor pilihan untuk perjalananmu.'],
         ['/motor', english ? 'Available Units' : 'Unit Tersedia'],
-        ['/motor/new', english ? 'New Motorcycle Catalog' : 'Katalog Motor Baru'],
+        ['/motor/new', english ? 'Checking admin access' : 'Memeriksa akses admin'],
         ['/motor/4', english ? 'Motorcycle Details' : 'Detail Kendaraan'],
         ['/location', english ? 'Copy Coordinates' : 'Salin Koordinat'],
         ['/information', english ? 'Rental Information' : 'Informasi Penyewaan'],
@@ -62,15 +84,26 @@ test('language dictionaries, saved preference and rendered pages match both lang
       for (const [route, expected] of cases) {
         const html = render(route, language)
         assert.ok(html.includes(expected), `${route} must render ${language}: ${expected}`)
+        assert.equal((html.match(/<h1\b/g) || []).length, 1, `${route} must have one primary heading`)
         assert.ok(html.includes(english ? '>Home<' : '>Beranda<'), `${route} navigation must match ${language}`)
         assert.match(html, new RegExp(`<option value="${language}"[^>]*selected`), 'selector must show saved preference')
       }
-      const form = render('/motor/new', language)
+      const form = renderForm(language)
       assert.ok(form.includes(english ? 'Motorcycle Name' : 'Nama Motor'))
       assert.ok(form.includes(english ? 'Save Catalog' : 'Simpan Katalog'))
       assert.ok(!form.includes(english ? 'Simpan Katalog' : 'Save Catalog'))
       assert.ok(form.includes(english ? 'Currently Rented' : 'Sedang Disewa'))
       const availability = render('/motor', language)
+      assert.ok(!availability.includes(english ? '>New Catalog<' : '>Katalog Baru<'), 'public catalog must hide create controls')
+      const adminValue = { user: { username: 'testadmin', mustChangePassword: false }, loading: false, error: '', refresh: noAction, login: noAction, logout: noAction, changePassword: noAction }
+      const adminCatalog = renderToStaticMarkup(createElement(LanguageProvider, null,
+        createElement(MemoryRouter, null, createElement(AdminContext.Provider, { value: adminValue }, createElement(Motor)))))
+      assert.ok(adminCatalog.includes(english ? '>New Catalog<' : '>Katalog Baru<'), 'signed-in admin sees create control')
+      const login = renderToStaticMarkup(createElement(LanguageProvider, null,
+        createElement(MemoryRouter, null, createElement(AdminContext.Provider, { value: { ...adminValue, user: null } }, createElement(AdminLogin)))))
+      assert.ok(login.includes('name="username"'))
+      assert.ok(login.includes('type="password"'))
+      assert.ok(login.includes(english ? '>Sign in<' : '>Masuk<'))
       assert.ok(availability.includes(english ? 'Booked' : 'Sudah Dipesan'))
       assert.ok(!availability.includes('href="/booking"'))
       assert.ok(!availability.includes('href="/availability"'))
@@ -91,9 +124,9 @@ test('language dictionaries, saved preference and rendered pages match both lang
       assert.ok(!information.includes(english ? 'Simpan Katalog' : 'Contact via WhatsApp'))
       t.diagnostic(`all 6 routes and catalog form render in ${language}`)
     }
-    assert.ok(render('/motor/new', 'invalid').includes('Simpan Katalog'), 'invalid preference falls back to Indonesian')
+    assert.ok(renderForm('invalid').includes('Simpan Katalog'), 'invalid preference falls back to Indonesian')
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('Storage blocked') } })
-    const fallback = renderToStaticMarkup(createElement(LanguageProvider, null, createElement(MemoryRouter, { initialEntries: ['/motor/new'] }, createElement(AppRoutes))))
+    const fallback = renderToStaticMarkup(createElement(LanguageProvider, null, createElement(NewCatalogForm, { onCancel() {}, onSaved() {} })))
     assert.ok(fallback.includes('Simpan Katalog'), 'blocked storage must not break rendering')
   } finally {
     if (originalStorage) Object.defineProperty(globalThis, 'localStorage', originalStorage)

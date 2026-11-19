@@ -1,8 +1,17 @@
 import type { CatalogMotorcycle } from '@/data/catalogData'
+import type { MotorcycleModelReference } from '@/data/motorcycleModels'
 import { parseMotorcycleStatus } from '@/data/motorcycleStatus'
+import { adminFetch } from './adminApi'
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+
+export async function getMotorcycleModelReferences(signal?: AbortSignal): Promise<MotorcycleModelReference[]> {
+  const response = await fetch(`${API_BASE_URL}/api/motorcycles/models`, { signal, cache: 'no-store' })
+  if (!response.ok) throw new Error('Failed to load motorcycle models')
+  const result = await response.json() as ApiResponse<(Omit<MotorcycleModelReference, 'id' | 'source'> & { id: number })[]>
+  return result.data.map(model => ({ ...model, id: `manufacturer-${model.id}`, source: 'manufacturer' as const }))
+}
 
 type ApiMotorcycleImage = {
   id: number
@@ -188,7 +197,7 @@ export async function createMotorcycleCatalog(
     formData.append('images', image)
   })
 
-  const response = await fetch(`${API_BASE_URL}/api/motorcycles`, {
+  const response = await adminFetch('/api/motorcycles', {
     method: 'POST',
     body: formData,
   })
@@ -233,7 +242,7 @@ export async function updateMotorcycleCatalog(
     formData.append('images', image)
   })
 
-  const response = await fetch(`${API_BASE_URL}/api/motorcycles/${id}`, {
+  const response = await adminFetch(`/api/motorcycles/${id}`, {
     method: 'PUT',
     body: formData,
   })

@@ -23,25 +23,74 @@ test('catalog HTTP lifecycle, upload cleanup, uniqueness and transaction rollbac
     const initial = await fs.readFile(path.join(__dirname, '../prisma/migrations/20260923000000_init_database/migration.sql'), 'utf8')
     await admin.query(initial.replace('CREATE SCHEMA IF NOT EXISTS "public";', ''))
     await admin.query(await fs.readFile(path.join(__dirname, '../prisma/migrations/20261115000000_unique_motorcycle_code/migration.sql'), 'utf8'))
+    await admin.query(await fs.readFile(path.join(__dirname, '../prisma/migrations/20261118000000_motorcycle_models/migration.sql'), 'utf8'))
+    await admin.query(await fs.readFile(path.join(__dirname, '../prisma/migrations/20261118010000_admin_auth/migration.sql'), 'utf8'))
     // All app queries use this separate, disposable schema.
     require.cache[require.resolve('../src/lib/prisma')] = { exports: prisma }
     const app = require('../src/app')
     server = app.listen(0, '127.0.0.1')
     await new Promise(resolve => server.once('listening', resolve))
     const base = `http://127.0.0.1:${server.address().port}/api/motorcycles`
+    const authBase = base.replace('/motorcycles', '/admin')
+    const { hashPassword } = require('../src/lib/adminPasswords')
+    const initialPassword = 'Initial test password 2026'
+    const updatedPassword = 'Updated test password 2026'
+    await prisma.adminUser.create({ data: { username: 'testadmin', passwordHash: await hashPassword(initialPassword), mustChangePassword: true } })
+    const trusted = { 'X-Requested-With': 'Snalfiann-Admin', Origin: 'http://localhost:5173' }
+    let cookie = ''
+    async function authRequest(action, data, headers = {}) {
+      return fetch(`${authBase}/${action}`, { method: 'POST', headers: { ...trusted, 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(data) })
+    }
+    assert.equal((await authRequest('login', { username: 'testadmin', password: 'wrong' })).status, 401)
+    assert.equal((await authRequest('login', { username: 'testadmin', password: initialPassword }, { Origin: 'https://untrusted.example' })).status, 403)
+    const signedIn = await authRequest('login', { username: 'testadmin', password: initialPassword })
+    assert.equal(signedIn.status, 200)
+    assert.match(signedIn.headers.get('set-cookie'), /HttpOnly/i)
+    assert.match(signedIn.headers.get('set-cookie'), /SameSite=Strict/i)
+    cookie = signedIn.headers.get('set-cookie').split(';')[0]
+    assert.equal((await (await fetch(`${authBase}/me`, { headers: { Cookie: cookie } })).json()).data.mustChangePassword, true)
+    assert.equal((await fetch(base, { method: 'POST', headers: { ...trusted, Cookie: cookie } })).status, 403, 'initial password must be changed before catalog writes')
+    assert.equal((await authRequest('password', { currentPassword: initialPassword, newPassword: 'short' }, { Cookie: cookie })).status, 400)
+    const changed = await authRequest('password', { currentPassword: initialPassword, newPassword: updatedPassword }, { Cookie: cookie })
+    assert.equal(changed.status, 200)
+    const oldCookie = cookie
+    cookie = changed.headers.get('set-cookie').split(';')[0]
+    assert.notEqual(cookie, oldCookie, 'password change rotates the session token')
+    assert.equal((await fetch(`${authBase}/me`, { headers: { Cookie: oldCookie } })).status, 401)
+    assert.equal((await (await fetch(`${authBase}/me`, { headers: { Cookie: cookie } })).json()).data.mustChangePassword, false)
+    assert.equal((await fetch(base, { method: 'POST', headers: { Cookie: cookie } })).status, 403, 'cross-site form writes rejected without a trusted custom header')
+    t.diagnostic('admin login, forced password change, cookie attributes, origin validation and session rotation passed')
+    const { seedModels } = require('../prisma/seed-models')
+    const models = require('../prisma/motorcycle-models.json')
+    await seedModels(prisma)
+    await seedModels(prisma)
+    assert.equal(await prisma.motorcycleModel.count(), models.length, 'model seeding must be idempotent')
+    assert.equal(await prisma.motorcycle.count(), 0, 'references must never create rental stock')
+    const modelResponse = await fetch(`${base}/models`)
+    assert.equal(modelResponse.status, 200)
+    const modelBody = await modelResponse.json()
+    assert.equal(modelBody.data.length, models.length)
+    assert.equal(modelBody.data.find(model => model.model === 'ZX14R').engineCc, 1441)
+    assert.ok(modelBody.data.find(model => model.model === 'ZX6R').aliases.includes('ZX636'))
+    t.diagnostic('model references seeded twice, served over HTTP and kept separate from rental units')
     const valid = { name: 'Audit Test', category: 'TEST', brand: 'Test', model: 'Test', code: 'TEST1', engineCc: '250', pricePerDay: '100000', weekendPrice: '150000', deposit: '0' }
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64')
     async function request(method, suffix = '', fields = valid, images = []) {
       const form = new FormData()
       for (const [key, value] of Object.entries(fields)) form.append(key, String(value))
       for (const file of images) form.append('images', new Blob([file.bytes || png], { type: file.type || 'image/png' }), file.name || 'test.png')
-      const res = await fetch(base + suffix, { method, body: form })
+      const res = await fetch(base + suffix, { method, body: form, headers: { ...trusted, Cookie: cookie } })
       const body = await res.json()
       if (res.ok) for (const image of body.data.images) filesToClean.add(image.imageUrl)
       return { ...body, status: res.status }
     }
     const directoryFiles = async () => (await fs.readdir(uploadDirectory)).sort()
     const before = await directoryFiles()
+    const unauthorized = new FormData()
+    unauthorized.append('images', new Blob([png], { type: 'image/png' }), 'unauthorized.png')
+    assert.equal((await fetch(base, { method: 'POST', body: unauthorized })).status, 401)
+    assert.equal((await fetch(`${base}/1`, { method: 'PUT' })).status, 401)
+    assert.deepEqual(await directoryFiles(), before, 'authorization runs before upload handling')
     for (const change of [{ name: ' ' }, { engineCc: 'abc' }, { pricePerDay: '-100' }, { year: '2026.5' }]) {
       assert.equal((await request('POST', '', { ...valid, ...change }, [{}])).status, 400)
       assert.deepEqual(await directoryFiles(), before, 'rejected fields must remove uploaded file')
@@ -123,6 +172,15 @@ test('catalog HTTP lifecycle, upload cleanup, uniqueness and transaction rollbac
     assert.deepEqual(concurrent.map(result => result.status).sort(), [201, 409])
     assert.equal(await prisma.motorcycle.count({ where: { code: 'RACE' } }), 1)
     t.diagnostic('duplicate and concurrent unit codes rejected by database')
+    assert.equal((await authRequest('logout', {}, { Cookie: cookie })).status, 200)
+    assert.equal((await fetch(`${authBase}/me`, { headers: { Cookie: cookie } })).status, 401, 'logout revokes the session in PostgreSQL')
+    const loginAgain = await authRequest('login', { username: 'testadmin', password: updatedPassword })
+    const expiringCookie = loginAgain.headers.get('set-cookie').split(';')[0]
+    await prisma.adminSession.updateMany({ data: { expiresAt: new Date(Date.now() - 1000) } })
+    assert.equal((await fetch(`${authBase}/me`, { headers: { Cookie: expiringCookie } })).status, 401)
+    for (let attempt = 0; attempt < 10; attempt++) assert.equal((await authRequest('login', { username: 'testadmin', password: 'bad' })).status, 401)
+    assert.equal((await authRequest('login', { username: 'testadmin', password: updatedPassword })).status, 429, 'repeated password guessing is rate limited')
+    t.diagnostic('logout, session expiry and login rate limiting passed')
   } finally {
     if (server) await new Promise(resolve => server.close(resolve))
     await prisma.$disconnect()

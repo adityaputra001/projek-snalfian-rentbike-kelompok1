@@ -1,11 +1,11 @@
 import { useLanguage } from '@/i18n/languageContext'
-import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { Bike, CalendarDays, Info, MapPin, Menu, Search, X } from 'lucide-react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Bike, Menu, X } from 'lucide-react'
+import { NavLink, Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { LanguageSelector } from './LanguageSelector'
+import { rentalInformation } from '@/data/rentalInformation'
 
 const navigationItems = [
   { label: 'Beranda', path: '/' },
@@ -16,134 +16,37 @@ const navigationItems = [
 
 export function CustomerNavbar() {
   const { t } = useLanguage()
-  const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [keyword, setKeyword] = useState('')
+  const menuButton = useRef<HTMLButtonElement>(null)
 
-  function submitSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const searchKeyword = keyword.trim()
+  useEffect(() => {
+    if (!isMenuOpen) return
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [isMenuOpen])
 
-    navigate(
-      searchKeyword
-        ? `/motor?search=${encodeURIComponent(searchKeyword)}`
-        : '/motor',
-    )
-    setIsMenuOpen(false)
-  }
+  const navStyle = (active: boolean) => cn('inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors hover:bg-neutral-100', active ? 'bg-neutral-950 font-semibold text-white hover:bg-neutral-800' : 'text-neutral-600')
 
   return (
-    <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        <NavLink to="/" className="flex min-w-fit items-center gap-3">
-          <div className="hidden size-10 place-items-center rounded-lg bg-[#0a0a0a] text-white min-[400px]:grid">
-            <Bike className="size-5" aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#0a0a0a]">
-              Snalfiann
-            </p>
-            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#22c55e]">
-              Rentbike
-            </p>
-          </div>
+    <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-7 lg:px-8">
+        <NavLink to="/" onClick={() => setIsMenuOpen(false)} className="mr-auto flex min-h-11 shrink-0 items-center gap-2.5">
+          <span className="hidden size-10 items-center justify-center rounded-lg bg-neutral-950 text-white sm:inline-flex"><Bike className="size-5" aria-hidden="true" /></span>
+          <span><span className="block text-sm font-bold tracking-[0.14em]">SNALFIANN</span><span className="block text-xs font-semibold tracking-[0.18em] text-[#166534]">RENTBIKE</span></span>
         </NavLink>
-
-        <nav className="hidden shrink-0 items-center gap-1 xl:flex">
-          {navigationItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-[#0a0a0a]',
-                  isActive && 'bg-[#0a0a0a] text-white hover:bg-[#0a0a0a] hover:text-white',
-                )
-              }
-            >
-              {t(item.label)}
-            </NavLink>
-          ))}
+        <nav aria-label={t('Main navigation')} className="hidden items-center gap-1 lg:flex">
+          {navigationItems.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'} className={({ isActive }) => navStyle(isActive)}>{t(item.label)}</NavLink>)}
         </nav>
-
-        <form
-          className="ml-auto hidden h-10 min-w-0 max-w-48 flex-1 items-center gap-2 rounded-lg border border-neutral-200 bg-[#f5f5f5] px-3 xl:flex"
-          onSubmit={submitSearch}
-        >
-          <Search className="size-4 text-neutral-400" aria-hidden="true" />
-          <input
-            type="search"
-            value={keyword}
-            placeholder={t("Cari motor")}
-            className="h-full min-w-0 flex-1 bg-transparent text-sm text-[#0a0a0a] outline-none placeholder:text-neutral-400"
-            onChange={(event) => setKeyword(event.target.value)}
-          />
-        </form>
-
-        <Button
-          type="button"
-          className="hidden h-10 shrink-0 bg-[#22c55e] text-[#0a0a0a] hover:bg-[#16a34a] 2xl:inline-flex"
-          onClick={() => navigate('/motor')}
-        >
-          <CalendarDays className="size-4" aria-hidden="true" />
-          {t("Mulai Rental")}
-        </Button>
-
-        <div className="ml-auto xl:ml-0">
-          <LanguageSelector />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          className="shrink-0 border-neutral-200 bg-white xl:hidden"
-          aria-label={t(isMenuOpen ? 'Close menu' : 'Open menu')}
-          aria-expanded={isMenuOpen}
-          aria-controls="customer-mobile-menu"
-          onClick={() => setIsMenuOpen((current) => !current)}
-        >
-          {isMenuOpen ? (
-            <X className="size-4" aria-hidden="true" />
-          ) : (
-            <Menu className="size-4" aria-hidden="true" />
-          )}
-        </Button>
+        <LanguageSelector />
+        <Button ref={menuButton} variant="outline" className="h-11 flex-col gap-0 px-2 min-[360px]:flex-row min-[360px]:gap-2 min-[360px]:px-3 lg:hidden" aria-label={t(isMenuOpen ? 'Close menu' : 'Open menu')} aria-expanded={isMenuOpen} aria-controls="customer-mobile-menu" onClick={() => setIsMenuOpen(value => !value)}>{isMenuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}<span className="text-[10px] min-[360px]:text-sm">{t('Menu')}</span></Button>
       </div>
-
-      {isMenuOpen ? (
-        <div id="customer-mobile-menu" className="border-t border-neutral-200 bg-white px-4 py-4 shadow-sm xl:hidden">
-          <form className="mb-3 flex h-10 items-center gap-2 rounded-lg border border-neutral-200 bg-[#f5f5f5] px-3" onSubmit={submitSearch}>
-            <Search className="size-4 text-neutral-400" aria-hidden="true" />
-            <input
-              type="search"
-              value={keyword}
-              placeholder={t("Cari motor")}
-              className="h-full min-w-0 flex-1 bg-transparent text-sm text-[#0a0a0a] outline-none placeholder:text-neutral-400"
-              onChange={(event) => setKeyword(event.target.value)}
-            />
-          </form>
-          <nav className="grid gap-1">
-            {navigationItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-[#0a0a0a]',
-                    isActive && 'bg-[#0a0a0a] text-white hover:bg-[#0a0a0a] hover:text-white',
-                  )
-                }
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t(item.label)}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      ) : null}
+      {isMenuOpen ? <nav id="customer-mobile-menu" aria-label={t('Main navigation')} className="grid gap-1 border-t border-neutral-200 bg-white px-4 py-3 lg:hidden">{navigationItems.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'} className={({ isActive }) => navStyle(isActive)} onClick={() => setIsMenuOpen(false)}>{t(item.label)}</NavLink>)}</nav> : null}
     </header>
   )
 }
@@ -152,21 +55,9 @@ export function CustomerFooter() {
   const { t } = useLanguage()
   return (
     <footer className="border-t border-neutral-200 bg-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-8 text-sm text-neutral-500 sm:px-6 lg:grid-cols-[1fr_auto_auto] lg:px-8">
-        <div>
-          <p className="font-semibold uppercase tracking-[0.2em] text-[#0a0a0a]">
-            Snalfiann Rentbike
-          </p>
-          <p className="mt-2">{t("Rental motor customer website.")}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <MapPin className="size-4 text-[#15803d]" aria-hidden="true" />
-          <span>Jakarta - Tangerang</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Info className="size-4 text-[#15803d]" aria-hidden="true" />
-          <span>{t("Catalog kendaraan aktif")}</span>
-        </div>
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center lg:px-8">
+        <div><p className="font-semibold">Snalfiann Rentbike</p><p className="mt-1 text-neutral-600">{t('Rental motor customer website.')}</p></div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-neutral-600"><Link to="/location" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Tangerang · JABODETABEK</Link><a href={rentalInformation.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-[#166534] underline-offset-4 hover:underline">WhatsApp {rentalInformation.phone}</a><Link to="/admin/login" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t('Admin login')}</Link></div>
       </div>
     </footer>
   )

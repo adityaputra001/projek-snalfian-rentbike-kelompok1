@@ -6,12 +6,15 @@ const { removeRequestUploads } = require('./lib/uploadFiles')
 require('dotenv').config()
 
 const motorcycleRoutes = require('./routes/motorcycleRoutes')
+const adminRoutes = require('./routes/adminRoutes')
+const { allowedOrigins } = require('./middleware/adminAuth')
 
 const app = express()
 const PORT = process.env.PORT || 5000
 
-app.use(cors())
-app.use(express.json())
+app.disable('x-powered-by')
+app.use(cors({ origin: (origin, callback) => callback(null, !origin || allowedOrigins.has(origin)), credentials: true }))
+app.use(express.json({ limit: '32kb' }))
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
 
 app.get('/api/health', (req, res) => {
@@ -22,6 +25,7 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/motorcycles', motorcycleRoutes)
+app.use('/api/admin', adminRoutes)
 
 app.use(async (err, req, res, next) => {
   if (res.headersSent) return next(err)

@@ -32,6 +32,46 @@ model Location {
   updatedAt   DateTime     @updatedAt
 }
 
+model AdminUser {
+  id                 Int            @id @default(autoincrement())
+  username           String         @unique
+  passwordHash       String
+  mustChangePassword Boolean        @default(false)
+  createdAt          DateTime       @default(now())
+  sessions           AdminSession[]
+}
+
+model AdminSession {
+  tokenHash String    @id
+  userId    Int
+  expiresAt DateTime
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+model AdminLoginThrottle {
+  key       String   @id
+  attempts  Int
+  expiresAt DateTime
+}
+
+// Manufacturer references for autofill, separate from physical rental stock.
+model MotorcycleModel {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  brand       String
+  model       String
+  category    String
+  engineCc    Int
+  aliases     String[]
+  variantNote String   @default("")
+  sourceUrl   String
+  checkedAt   DateTime
+
+  @@index([brand, model])
+}
+
 model Motorcycle {
   id           Int              @id @default(autoincrement())
   name         String

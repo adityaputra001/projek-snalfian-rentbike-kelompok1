@@ -1,7 +1,7 @@
 import { useLanguage } from '@/i18n/languageContext'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Bike } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { NewCatalogForm } from '@/components/catalog/NewCatalogForm'
 import { Button } from '@/components/ui/button'
 import type { CatalogMotorcycle } from '@/data/catalogData'
@@ -81,22 +81,7 @@ export function CatalogFormPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-3xl">
-            <div className="grid size-12 place-items-center rounded-lg bg-[#22c55e]/10 text-[#15803d]">
-              <Bike className="size-6" aria-hidden="true" />
-            </div>
-            <h2 className="mt-6 text-3xl font-semibold tracking-normal text-[#0a0a0a]">
-              {isEditMode ? t("Edit Motorcycle Catalog") : t("New Motorcycle Catalog")}
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-neutral-500">
-              {isEditMode
-                ? t("Ubah data, harga, deskripsi, dan foto catalog dari halaman khusus agar daftar motor tetap rapi.")
-                : t("Tambahkan catalog motor baru dari halaman khusus dan simpan datanya ke database.")}
-            </p>
-          </div>
-
+      <div>
           <Button
             type="button"
             variant="outline"
@@ -106,8 +91,7 @@ export function CatalogFormPage() {
             <ArrowLeft className="size-4" aria-hidden="true" />
             {t("Back to Catalog")}
           </Button>
-        </div>
-      </section>
+      </div>
 
       {isLoading ? (
         <div className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-500 shadow-sm">

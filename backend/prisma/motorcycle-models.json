@@ -1,0 +1,1149 @@
+[
+  {
+    "brand": "Kawasaki",
+    "model": "ZX25RR",
+    "category": "ZX25R",
+    "engineCc": 250,
+    "aliases": [
+      "Ninja ZX-25RR",
+      "ZX25RR ABS"
+    ],
+    "sourceUrl": "https://www.kawasaki-motor.co.id/id-id/sepeda-motor/ninja/supersport/ninja-zx-25r/2023-ninja-zx-25rr",
+    "slug": "kawasaki-zx25rr",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "ZX25R",
+    "category": "ZX25R",
+    "engineCc": 250,
+    "aliases": [
+      "Ninja ZX-25R",
+      "ZX25R SE",
+      "ZX25R ABS SE"
+    ],
+    "sourceUrl": "https://www.kawasaki-motor.co.id/id-id/sepeda-motor/ninja/supersport/ninja-zx-25r",
+    "slug": "kawasaki-zx25r",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "ZX6R",
+    "category": "ZX6R",
+    "engineCc": 636,
+    "aliases": [
+      "Ninja ZX-6R",
+      "ZX6R 636",
+      "ZX636",
+      "Ninja 636",
+      "ZX6R 636 ABS"
+    ],
+    "sourceUrl": "https://www.kawasaki-motor.co.id/id-id/sepeda-motor/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r",
+    "slug": "kawasaki-zx6r",
+    "variantNote": "636 cc",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Kawasaki",
+    "model": "Z900",
+    "category": "Z900",
+    "engineCc": 948,
+    "aliases": [
+      "Z900 SE"
+    ],
+    "sourceUrl": "https://www.kawasaki-motor.co.id/id-id/sepeda-motor/z/supernaked/z900",
+    "slug": "kawasaki-z900",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Yamaha",
+    "model": "XMAX",
+    "category": "XMAX",
+    "engineCc": 250,
+    "aliases": [
+      "XMAX250",
+      "XMAX Connected",
+      "XMAX Tech Max",
+      "XMAX Techmax",
+      "XMAX Connected Techmax"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/web_new/product/pdf/Brosur%20-%20XMAX.pdf",
+    "slug": "yamaha-xmax",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Yamaha",
+    "model": "NMAX155",
+    "category": "NMAX",
+    "engineCc": 155,
+    "aliases": [
+      "NMAX155 Connected",
+      "NMAX Turbo",
+      "NMAX Neo"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/web_new/product/pdf/Brosur%20-%20NMAX%20TURBO.pdf",
+    "slug": "yamaha-nmax155",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Yamaha",
+    "model": "AEROX155",
+    "category": "AEROX",
+    "engineCc": 155,
+    "aliases": [
+      "Aerox155 VVA",
+      "Aerox155 Connected"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/web_new/product/pdf/Brosur%20-%20Aerox.pdf",
+    "slug": "yamaha-aerox155",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Yamaha",
+    "model": "FREEGO125",
+    "category": "FREEGO",
+    "engineCc": 125,
+    "aliases": [
+      "FreeGo125 Connected"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/archives/news/blog/2025/07/motor-matic-yamaha-dengan-bagasi-luas-untuk-bawa-belanjaan-lebih-mudah/",
+    "slug": "yamaha-freego125",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Yamaha",
+    "model": "LEXI155",
+    "category": "LEXI",
+    "engineCc": 155,
+    "aliases": [
+      "Lexi LX155"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/archives/news/blog/2025/07/motor-matic-yamaha-dengan-bagasi-luas-untuk-bawa-belanjaan-lebih-mudah/",
+    "slug": "yamaha-lexi155",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Yamaha",
+    "model": "R15 VVA",
+    "category": "R15",
+    "engineCc": 155,
+    "aliases": [
+      "R15 155",
+      "All New R15 VVA155"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/archives/news/corporate/2017/04/all-new-r15-vva155-habis-hanya-dalam-20-menit-terima-kasih-konsumen-yamaha/",
+    "slug": "yamaha-r15-vva",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Honda",
+    "model": "PCX160",
+    "category": "PCX",
+    "engineCc": 160,
+    "aliases": [
+      "PCX160 ABS",
+      "PCX160 CBS",
+      "PCX160 RoadSync"
+    ],
+    "sourceUrl": "https://www.astra-honda.com/article/makin-mewah-honda-pcx160-meluncur-dengan-pilihan-warna-terbaru",
+    "slug": "honda-pcx160",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Honda",
+    "model": "VARIO125",
+    "category": "VARIO",
+    "engineCc": 125,
+    "aliases": [
+      "Vario125 CBS",
+      "Vario125 CBS ISS"
+    ],
+    "sourceUrl": "https://www.astra-honda.com/article/resmi-meluncur-di-medan-all-new-honda-vario-125-tampil-lebih-sporty-dan-agresif",
+    "slug": "honda-vario125",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Honda",
+    "model": "VARIO150",
+    "category": "VARIO",
+    "engineCc": 150,
+    "aliases": [
+      "Vario150 eSP"
+    ],
+    "sourceUrl": "https://www.astra-honda.com/article/siap-temani-masyarakat-honda-vario-tampil-lebih-sporti",
+    "slug": "honda-vario150",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Honda",
+    "model": "VARIO160",
+    "category": "VARIO",
+    "engineCc": 160,
+    "aliases": [
+      "Vario160 ABS",
+      "Vario160 CBS"
+    ],
+    "sourceUrl": "https://www.astra-honda.com/article/ahm-hadirkan-skutik-premium-sporti-all-new-honda-vario-160",
+    "slug": "honda-vario160",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Honda",
+    "model": "ADV160",
+    "category": "ADV",
+    "engineCc": 160,
+    "aliases": [
+      "ADV160 ABS",
+      "ADV160 CBS"
+    ],
+    "sourceUrl": "https://www.astra-honda.com/article/perawatan-sepeda-motor-premium-honda",
+    "slug": "honda-adv160",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Honda",
+    "model": "STYLO160",
+    "category": "STYLO",
+    "engineCc": 160,
+    "aliases": [
+      "Stylo160 ABS",
+      "Stylo160 CBS"
+    ],
+    "sourceUrl": "https://asset.astra-honda.com/uploads/download/fa-ahm-e-brochure-honda-stylo-2026-1080x1920-px-1-23092026-062229.pdf",
+    "slug": "honda-stylo160",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Suzuki",
+    "model": "GSXR150",
+    "category": "GSX",
+    "engineCc": 150,
+    "aliases": [
+      "GSX-R150",
+      "GSXR150 ABS"
+    ],
+    "sourceUrl": "https://www.suzuki.co.id/uploads/brochures/PDF_LOW_RES_BROCHURE_GSX-R_150_compressed.pdf",
+    "slug": "suzuki-gsxr150",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "brand": "Suzuki",
+    "model": "BURGMAN STREET125EX",
+    "category": "BURGMAN",
+    "engineCc": 125,
+    "aliases": [
+      "Burgman125EX",
+      "Burgman Street125 EX"
+    ],
+    "sourceUrl": "https://www.suzuki.co.id/motorcycle/burgman-street-125ex",
+    "slug": "suzuki-burgman-street125ex",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-zx14r",
+    "brand": "Kawasaki",
+    "model": "ZX14R",
+    "category": "ZX14R",
+    "engineCc": 1441,
+    "aliases": [
+      "ZX14",
+      "Ninja ZX-14R",
+      "ZZR1400"
+    ],
+    "variantNote": "1441 cc",
+    "sourceUrl": "https://www.kawasaki.com/en-us/motorcycle/ninja",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-zx10r",
+    "brand": "Kawasaki",
+    "model": "ZX10R",
+    "category": "ZX10R",
+    "engineCc": 998,
+    "aliases": [
+      "Ninja ZX-10R",
+      "ZX10R ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.kawasaki.com/en-us/motorcycle/ninja",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-zx4r",
+    "brand": "Kawasaki",
+    "model": "ZX4R",
+    "category": "ZX4R",
+    "engineCc": 399,
+    "aliases": [
+      "Ninja ZX-4R"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.kawasaki.com/en-us/motorcycle/ninja",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-ninja-650",
+    "brand": "Kawasaki",
+    "model": "Ninja 650",
+    "category": "NINJA650",
+    "engineCc": 649,
+    "aliases": [
+      "Ninja650 ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.kawasaki.com/en-us/motorcycle/ninja",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-zx4rr",
+    "brand": "Kawasaki",
+    "model": "ZX4RR",
+    "category": "ZX4R",
+    "engineCc": 399,
+    "aliases": [
+      "Ninja ZX-4RR",
+      "ZX4RR ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://content.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-zx-4rr-abs",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-z1000",
+    "brand": "Kawasaki",
+    "model": "Z1000",
+    "category": "Z1000",
+    "engineCc": 1043,
+    "aliases": [
+      "Z1000 ABS",
+      "Z1000 Sugomi"
+    ],
+    "variantNote": "1043 cc",
+    "sourceUrl": "https://www.kawasaki-motor.co.id/id-id/sepeda-motor/z/supernaked/z1000",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-ninja-250",
+    "brand": "Kawasaki",
+    "model": "Ninja 250",
+    "category": "NINJA250",
+    "engineCc": 250,
+    "aliases": [
+      "Ninja250 FI",
+      "Ninja250 ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.kawasaki-motor.co.id/id-id/sepeda-motor/ninja/sport/ninja-250",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r1",
+    "brand": "Yamaha",
+    "model": "R1",
+    "category": "R1",
+    "engineCc": 998,
+    "aliases": [
+      "YZF R1",
+      "YZF-R1"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/pl/pl/broszury/SUPERSPORT2024www.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r1m",
+    "brand": "Yamaha",
+    "model": "R1M",
+    "category": "R1",
+    "engineCc": 998,
+    "aliases": [
+      "YZF R1M",
+      "YZF-R1M"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/pl/pl/broszury/SUPERSPORT2024www.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r7",
+    "brand": "Yamaha",
+    "model": "R7",
+    "category": "R7",
+    "engineCc": 689,
+    "aliases": [
+      "YZF R7",
+      "YZF-R7"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/pl/pl/broszury/SUPERSPORT2024www.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r6",
+    "brand": "Yamaha",
+    "model": "R6",
+    "category": "R6",
+    "engineCc": 599,
+    "aliases": [
+      "YZF R6",
+      "YZF-R6",
+      "R6 RACE"
+    ],
+    "variantNote": "599 cc",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/ch/hostettler-ag/pdfs-brochures/2024/1115_Motorraeder_2024_DE.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r9",
+    "brand": "Yamaha",
+    "model": "R9",
+    "category": "R9",
+    "engineCc": 890,
+    "aliases": [
+      "YZF R9",
+      "YZF-R9"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/language-masters/en/EICMA-2026/brochures/2027_DL1_MC_SHOW_EU-EN_WEB.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r3",
+    "brand": "Yamaha",
+    "model": "R3",
+    "category": "R3",
+    "engineCc": 321,
+    "aliases": [
+      "YZF R3",
+      "YZF-R3"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/language-masters/en/EICMA-2026/brochures/2027_DL1_MC_SHOW_EU-EN_WEB.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-mt09",
+    "brand": "Yamaha",
+    "model": "MT09",
+    "category": "MT09",
+    "engineCc": 890,
+    "aliases": [
+      "MT-09",
+      "MT09 SP"
+    ],
+    "variantNote": "890 cc",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/language-masters/en/EICMA-2026/brochures/2027_DL1_MC_SHOW_EU-EN_WEB.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-mt07",
+    "brand": "Yamaha",
+    "model": "MT07",
+    "category": "MT07",
+    "engineCc": 689,
+    "aliases": [
+      "MT-07"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/content/dam/yme/language-masters/en/EICMA-2026/brochures/2027_DL1_MC_SHOW_EU-EN_WEB.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-mt10",
+    "brand": "Yamaha",
+    "model": "MT10",
+    "category": "MT10",
+    "engineCc": 998,
+    "aliases": [
+      "MT-10"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.yamaha-motor.eu/al/en/motorcycles/hyper-naked/pdp/mt-10-2024/",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cbr250rr",
+    "brand": "Honda",
+    "model": "CBR250RR",
+    "category": "CBR250RR",
+    "engineCc": 250,
+    "aliases": [
+      "CBR250RR SP",
+      "CBR250RR SP QS",
+      "CBR250RR Quick Shifter"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://asset.astra-honda.com/uploads/download/brochure-honda-cbr250rr-trifold-01-2.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cbr150r",
+    "brand": "Honda",
+    "model": "CBR150R",
+    "category": "CBR150R",
+    "engineCc": 150,
+    "aliases": [
+      "CBR150R ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.astra-honda.com/cbrseries/page/cbr150r",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cbr650r",
+    "brand": "Honda",
+    "model": "CBR650R",
+    "category": "CBR650R",
+    "engineCc": 649,
+    "aliases": [
+      "CBR650R E-Clutch"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://powersports.honda.com/motorcycle/sport/cbr650r",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cb650r",
+    "brand": "Honda",
+    "model": "CB650R",
+    "category": "CB650R",
+    "engineCc": 649,
+    "aliases": [
+      "CB650R E-Clutch"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://powersports.honda.com/motorcycle/standard/cb650r",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cbr500r",
+    "brand": "Honda",
+    "model": "CBR500R",
+    "category": "CBR500R",
+    "engineCc": 471,
+    "aliases": [
+      "CBR500R ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://powersports.honda.com/motorcycle/sport/cbr500r/2025/cbr500r",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cbr600rr",
+    "brand": "Honda",
+    "model": "CBR600RR",
+    "category": "CBR600RR",
+    "engineCc": 599,
+    "aliases": [
+      "CBR600RR ABS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://powersports.honda.com/motorcycle/supersport?forcedesktop=true",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "honda-cbr1000rr",
+    "brand": "Honda",
+    "model": "CBR1000RR",
+    "category": "CBR1000RR",
+    "engineCc": 999,
+    "aliases": [
+      "CBR1000RR ABS",
+      "Fireblade"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://powersports.honda.com/motorcycle/supersport/cbr1000rr/2026/cbr1000rr",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "suzuki-gsxr600",
+    "brand": "Suzuki",
+    "model": "GSXR600",
+    "category": "GSXR600",
+    "engineCc": 599,
+    "aliases": [
+      "GSX-R600"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://suzukicycles.com/sportbike/2025/gsx-r600?pubDate=20250226",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "suzuki-gsxr750",
+    "brand": "Suzuki",
+    "model": "GSXR750",
+    "category": "GSXR750",
+    "engineCc": 750,
+    "aliases": [
+      "GSX-R750"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://suzukicycles.com/sportbike/2026/gsx-r750",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "suzuki-gsxr1000r",
+    "brand": "Suzuki",
+    "model": "GSXR1000R",
+    "category": "GSXR1000",
+    "engineCc": 1000,
+    "aliases": [
+      "GSX-R1000R"
+    ],
+    "variantNote": "999.8 cc",
+    "sourceUrl": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/sportbike/2025sportbikegsxr1000rosr30.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "suzuki-hayabusa-1340",
+    "brand": "Suzuki",
+    "model": "Hayabusa 1340",
+    "category": "HAYABUSA",
+    "engineCc": 1340,
+    "aliases": [
+      "Hayabusa",
+      "GSX1300R"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/sportbike/2025sportbikehayabusaosr30.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "suzuki-gsx8r",
+    "brand": "Suzuki",
+    "model": "GSX8R",
+    "category": "GSX8R",
+    "engineCc": 776,
+    "aliases": [
+      "GSX-8R"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://suzukicycles.com/street/2025/gsx-8r",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-panigale-v4",
+    "brand": "Ducati",
+    "model": "Panigale V4",
+    "category": "PANIGALE",
+    "engineCc": 1103,
+    "aliases": [
+      "Ducati V4",
+      "V4"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-panigale-v4-s",
+    "brand": "Ducati",
+    "model": "Panigale V4 S",
+    "category": "PANIGALE",
+    "engineCc": 1103,
+    "aliases": [
+      "Ducati V4S",
+      "V4 S",
+      "V4"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-panigale-v4-r",
+    "brand": "Ducati",
+    "model": "Panigale V4 R",
+    "category": "PANIGALE",
+    "engineCc": 998,
+    "aliases": [
+      "Ducati V4R",
+      "V4R",
+      "V4"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-r",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-streetfighter-v4",
+    "brand": "Ducati",
+    "model": "Streetfighter V4",
+    "category": "STREETFIGHTER",
+    "engineCc": 1103,
+    "aliases": [
+      "SFV4",
+      "Ducati V4",
+      "V4"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.ducati.com/ww/en/bikes/streetfighter/streetfighter-v4/engine",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-panigale-v2-890",
+    "brand": "Ducati",
+    "model": "Panigale V2 890",
+    "category": "PANIGALE",
+    "engineCc": 890,
+    "aliases": [
+      "Panigale V2",
+      "V2"
+    ],
+    "variantNote": "2025+ · 890 cc",
+    "sourceUrl": "https://www.ducati.com/gb/en/news/ducati-presents-the-new-panigale-v2-and-streetfighter-v2",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-streetfighter-v2-890",
+    "brand": "Ducati",
+    "model": "Streetfighter V2 890",
+    "category": "STREETFIGHTER",
+    "engineCc": 890,
+    "aliases": [
+      "Streetfighter V2",
+      "SFV2",
+      "V2"
+    ],
+    "variantNote": "2025+ · 890 cc",
+    "sourceUrl": "https://www.ducati.com/gb/en/news/ducati-presents-the-new-panigale-v2-and-streetfighter-v2",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "bmw-s1000rr",
+    "brand": "BMW",
+    "model": "S1000RR",
+    "category": "S1000RR",
+    "engineCc": 999,
+    "aliases": [
+      "S 1000 RR"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.bmw-motorrad.co.id/en/models/sport/s1000rr/technicaldata.html",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "bmw-m1000rr",
+    "brand": "BMW",
+    "model": "M1000RR",
+    "category": "M1000RR",
+    "engineCc": 999,
+    "aliases": [
+      "M 1000 RR"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.bmw-motorrad.com/en/motorsport/racing/ewc.html",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "bmw-f900r",
+    "brand": "BMW",
+    "model": "F900R",
+    "category": "F900R",
+    "engineCc": 895,
+    "aliases": [
+      "F 900 R"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.bmw-motorrad.co.id/en/models/roadster/f900r/technicaldata.html",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "bmw-g310r",
+    "brand": "BMW",
+    "model": "G310R",
+    "category": "G310R",
+    "engineCc": 313,
+    "aliases": [
+      "G 310 R"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/G_0G41_RM_0320_08.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ktm-rc390",
+    "brand": "KTM",
+    "model": "RC390",
+    "category": "RC390",
+    "engineCc": 373,
+    "aliases": [
+      "RC 390"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.ktm.com/en-int/models/supersport/2024-ktm-rc-390/technical-specifications.html",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ktm-390-duke-399",
+    "brand": "KTM",
+    "model": "390 Duke 399",
+    "category": "DUKE390",
+    "engineCc": 399,
+    "aliases": [
+      "Duke390",
+      "390 Duke"
+    ],
+    "variantNote": "2024+ · 398.7 cc",
+    "sourceUrl": "https://www.ktm.com/en-us/models/naked-bike/2026-ktm-390-duke.html",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ktm-1290-super-duke-r",
+    "brand": "KTM",
+    "model": "1290 Super Duke R",
+    "category": "SUPERDUKE",
+    "engineCc": 1301,
+    "aliases": [
+      "Superduke1290",
+      "1290 SDR"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://press.ktm.com/news-ktm-duke-30-years-of-pure-naked-motorcycling?id=192629&imageid=747186&l=international&menueid=3050",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "aprilia-rs660",
+    "brand": "Aprilia",
+    "model": "RS660",
+    "category": "RS660",
+    "engineCc": 659,
+    "aliases": [
+      "RS 660"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.aprilia.com/wlassets/EICMA/EICMA-2025/Aprilia/brochure/EN-DIGITAL-Aprilia-Range-11-2025/original/EN-DIGITAL-Aprilia-Range-11-2025.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "aprilia-rs457",
+    "brand": "Aprilia",
+    "model": "RS457",
+    "category": "RS457",
+    "engineCc": 457,
+    "aliases": [
+      "RS 457"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.aprilia.com/wlassets/EICMA/EICMA-2025/Aprilia/brochure/EN-DIGITAL-Aprilia-Range-11-2025/original/EN-DIGITAL-Aprilia-Range-11-2025.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "aprilia-tuono-660-factory",
+    "brand": "Aprilia",
+    "model": "Tuono 660 Factory",
+    "category": "TUONO660",
+    "engineCc": 659,
+    "aliases": [
+      "Tuono660",
+      "Tuono 660"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.aprilia.com/wlassets/EICMA/EICMA-2025/Aprilia/brochure/EN-DIGITAL-Aprilia-Range-11-2025/original/EN-DIGITAL-Aprilia-Range-11-2025.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "aprilia-tuono-v4-1099",
+    "brand": "Aprilia",
+    "model": "Tuono V4 1099",
+    "category": "TUONOV4",
+    "engineCc": 1099,
+    "aliases": [
+      "Tuono V4",
+      "Tuono V4 Factory"
+    ],
+    "variantNote": "2025+ · 1099 cc",
+    "sourceUrl": "https://www.aprilia.com/wlassets/EICMA/EICMA-2025/Aprilia/brochure/EN-DIGITAL-Aprilia-Range-11-2025/original/EN-DIGITAL-Aprilia-Range-11-2025.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "aprilia-rsv4-1100",
+    "brand": "Aprilia",
+    "model": "RSV4 1100",
+    "category": "RSV4",
+    "engineCc": 1099,
+    "aliases": [
+      "RSV4",
+      "RSV4 Factory"
+    ],
+    "variantNote": "1099 cc",
+    "sourceUrl": "https://www.aprilia.com/wlassets/EICMA/EICMA-2025/Aprilia/brochure/EN-DIGITAL-Aprilia-Range-11-2025/original/EN-DIGITAL-Aprilia-Range-11-2025.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "triumph-trident-660",
+    "brand": "Triumph",
+    "model": "Trident 660",
+    "category": "TRIDENT",
+    "engineCc": 660,
+    "aliases": [
+      "Trident660"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.triumphmotorcycles.co.id/motorcycles/roadsters/trident/specification",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "triumph-street-triple-765-r",
+    "brand": "Triumph",
+    "model": "Street Triple 765 R",
+    "category": "STREETTRIPLE",
+    "engineCc": 765,
+    "aliases": [
+      "Street Triple R"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.triumphmotorcycles.com/motorcycles/roadsters/street-triple/specification",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "triumph-street-triple-765-rs",
+    "brand": "Triumph",
+    "model": "Street Triple 765 RS",
+    "category": "STREETTRIPLE",
+    "engineCc": 765,
+    "aliases": [
+      "Street Triple RS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.triumphmotorcycles.com/motorcycles/roadsters/street-triple/specification",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "triumph-speed-triple-1200-rs",
+    "brand": "Triumph",
+    "model": "Speed Triple 1200 RS",
+    "category": "SPEEDTRIPLE",
+    "engineCc": 1160,
+    "aliases": [
+      "Speed Triple RS"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.triumphmotorcycles.com/motorcycles/roadsters/speed-triple-1200",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "mv-agusta-f3-r",
+    "brand": "MV Agusta",
+    "model": "F3 R",
+    "category": "F3",
+    "engineCc": 798,
+    "aliases": [
+      "F3",
+      "F3 800"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.mvagusta.com/it/en/models/f3",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "mv-agusta-f3-rr",
+    "brand": "MV Agusta",
+    "model": "F3 RR",
+    "category": "F3",
+    "engineCc": 798,
+    "aliases": [
+      "F3",
+      "F3 800 RR"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.mvagusta.com/it/en/models/f3",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "mv-agusta-brutale-800",
+    "brand": "MV Agusta",
+    "model": "Brutale 800",
+    "category": "BRUTALE",
+    "engineCc": 798,
+    "aliases": [
+      "Brutale800"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.mvagusta.com/it/it/models/brutale",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "mv-agusta-brutale-1000-rr",
+    "brand": "MV Agusta",
+    "model": "Brutale 1000 RR",
+    "category": "BRUTALE",
+    "engineCc": 998,
+    "aliases": [
+      "Brutale1000RR"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.mvagusta.com/it/it/models/brutale",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "cfmoto-450sr-s",
+    "brand": "CFMOTO",
+    "model": "450SR S",
+    "category": "450SR",
+    "engineCc": 450,
+    "aliases": [
+      "450SRS",
+      "450SR-S"
+    ],
+    "variantNote": "449.5 cc",
+    "sourceUrl": "https://www.cfmoto.com/content/dam/cfmoto/site/global/product/motorcycle/sr---sport-racing/450sr-s/product-communication-guide/450SR-S_folding.pdf",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "benelli-302s",
+    "brand": "Benelli",
+    "model": "302S",
+    "category": "302S",
+    "engineCc": 300,
+    "aliases": [
+      "302 S"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.benelli.com/mx-es/news/lleg-el-buen-fin-a-benelli-estrena-una-moto-naked-con-estilo-italiano",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "benelli-tnt25n",
+    "brand": "Benelli",
+    "model": "TNT25N",
+    "category": "TNT25",
+    "engineCc": 249,
+    "aliases": [
+      "TNT 25 N"
+    ],
+    "variantNote": "",
+    "sourceUrl": "https://www.benelli.com/mx-es/news/lleg-el-buen-fin-a-benelli-estrena-una-moto-naked-con-estilo-italiano",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-r25",
+    "brand": "Yamaha",
+    "model": "R25",
+    "category": "R25",
+    "engineCc": 250,
+    "aliases": [
+      "YZF R25",
+      "R25 ABS"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/web_new/product/pdf/Brosur%20-%20R25.pdf",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-mt25",
+    "brand": "Yamaha",
+    "model": "MT25",
+    "category": "MT25",
+    "engineCc": 250,
+    "aliases": [
+      "MT-25"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/product/mt25/",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "yamaha-mt15",
+    "brand": "Yamaha",
+    "model": "MT15",
+    "category": "MT15",
+    "engineCc": 155,
+    "aliases": [
+      "MT-15"
+    ],
+    "sourceUrl": "https://www.yamaha-motor.co.id/archives/news/corporate/2019/01/yamaha-resmi-luncurkan-mt-15-untuk-pasar-indonesia/",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-zx10rr",
+    "brand": "Kawasaki",
+    "model": "ZX10RR",
+    "category": "ZX10R",
+    "engineCc": 998,
+    "aliases": [
+      "Ninja ZX-10RR"
+    ],
+    "sourceUrl": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-zx-10rr-abs",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "kawasaki-ninja-h2",
+    "brand": "Kawasaki",
+    "model": "Ninja H2",
+    "category": "H2",
+    "engineCc": 998,
+    "aliases": [
+      "H2",
+      "H2 Carbon"
+    ],
+    "sourceUrl": "https://global.kawasaki.com/en/corp/newsroom/news/detail/?f=20260916_1572",
+    "variantNote": "",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-panigale-v2-955",
+    "brand": "Ducati",
+    "model": "Panigale V2 955",
+    "category": "PANIGALE",
+    "engineCc": 955,
+    "aliases": [
+      "Panigale V2",
+      "V2"
+    ],
+    "sourceUrl": "https://www.ducati.com/us/en/bikes/panigale/panigale-v2-my24",
+    "variantNote": "2024 · 955 cc",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ducati-streetfighter-v2-955",
+    "brand": "Ducati",
+    "model": "Streetfighter V2 955",
+    "category": "STREETFIGHTER",
+    "engineCc": 955,
+    "aliases": [
+      "Streetfighter V2",
+      "SFV2",
+      "V2"
+    ],
+    "sourceUrl": "https://www.ducati.com/us/en/bikes/streetfighter/streetfighter-v2-my24",
+    "variantNote": "2024 · 955 cc",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "slug": "vespa-sprint-150",
+    "brand": "Vespa",
+    "model": "Sprint 150",
+    "category": "VESPA",
+    "engineCc": 150,
+    "aliases": [
+      "Sprint150",
+      "Sprint 150 i-get",
+      "Sprint 150 ABS",
+      "Sprint 150 i-get ABS",
+      "Vespa matic"
+    ],
+    "sourceUrl": "https://wlassets.vespa.com/wlassets/vespa/id/tech_spec/Vespa_Sprint_150_technical_sheet_EN-%28Translate-ID%29/original/Vespa_Sprint_150_technical_sheet_EN%2B%28Translate%2BID%29.pdf",
+    "variantNote": "i-get ABS",
+    "checkedAt": "2026-11-18T00:00:00.000Z"
+  }
+]

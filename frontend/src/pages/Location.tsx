@@ -6,10 +6,12 @@ import { buttonVariants } from '@/components/ui/button-variants'
 import { PageHeading } from '@/components/layout/PageHeading'
 import { rentalInformation } from '@/data/rentalInformation'
 import { cn } from '@/lib/utils'
+import { Skeleton } from '@/components/ui/skeleton'
 
 export function Location() {
   const { t } = useLanguage()
   const [copyMessage, setCopyMessage] = useState('')
+  const [mapLoaded, setMapLoaded] = useState(false)
   const coordinates = '-6.155460195913338, 106.5510140161736'
   const mapsUrl = 'https://www.google.com/maps/place/Snalfiann+Rentbike+(Sewa+Motor+Tangerang)/@-6.1562675,106.5479105,16.25z/data=!4m6!3m5!1s0x2e69fff1c9ce3a7f:0x9e018c74219d1895!8m2!3d-6.1556784!4d106.5510633!16s%2Fg%2F11p5rkkw33?entry=ttu'
   const embedUrl = `https://www.google.com/maps?q=${coordinates.replace(' ', '')}&z=17&output=embed`
@@ -44,8 +46,9 @@ export function Location() {
           </details>
           {copyMessage ? <p role="status" className="mt-3 text-sm leading-6 text-neutral-700">{t(copyMessage)}</p> : null}
         </div>
-        <div className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white">
-          <iframe title={t('Lokasi Snalfiann Rentbike Tangerang')} src={embedUrl} width="800" height="600" className="h-80 w-full border-0 sm:h-[420px] lg:h-full lg:min-h-[420px]" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
+        <div aria-busy={!mapLoaded} className="relative min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white">
+          {!mapLoaded ? <div role="status" className="pointer-events-none absolute inset-0"><span className="sr-only">{t('Loading map')}</span><Skeleton className="h-full rounded-none" /></div> : null}
+          <iframe onLoad={() => setMapLoaded(true)} title={t('Lokasi Snalfiann Rentbike Tangerang')} src={embedUrl} width="800" height="600" className="h-80 w-full border-0 sm:h-[420px] lg:h-full lg:min-h-[420px]" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </section>
     </div>

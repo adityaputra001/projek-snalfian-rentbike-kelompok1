@@ -1,5 +1,24 @@
 # Pemeriksaan UI/UX Snalfiann Rentbike
 
+## Pembaruan: 25 November 2026
+
+### Kategori dan skeleton
+
+- Tombol kategori yang membungkus baris diganti combobox Base UI dengan pencarian, pilihan Semua kategori, indikator terpilih, hasil kosong, dan daftar maksimal 256 px yang dapat di-scroll. Posisinya mengikuti batas viewport. Kontrol disusun di bawah pencarian pada ponsel dan di sampingnya mulai 768 px.
+- Skeleton bersama dipakai untuk galeri beranda, daftar unit, detail, form edit, referensi model, peta, dan pemeriksaan akses admin. Data yang sudah ada dipertahankan saat refresh, dan jumlah unit tidak ditampilkan sebagai nol selama pemuatan awal.
+- Status pemuatan berlabel untuk pembaca layar; bentuk dekoratif disembunyikan dari accessibility tree. Animasi hanya aktif dengan prefers-reduced-motion: no-preference. Halaman Informasi yang statis tetap tampil langsung.
+- Build, lint, dan tiga tes frontend lulus. Komponen kategori dimuat terpisah agar kode popup tidak membebani beranda.
+- Pemeriksaan browser baru terhenti karena input pengguna sedang berlangsung pada form katalog. Isian pengguna dipertahankan; interaksi pencarian/pemilihan/Escape pada dropdown dan viewport ponsel belum diamati pada tahap ini. Dukungan keyboard berasal dari primitive combobox yang terpasang, bukan klaim tes interaksi manual.
+
+Permintaan pemilik: tambahkan deposit berupa kendaraan serta panel luar yang mengelompokkan tulisan dan kartu di seluruh halaman.
+
+- PASS cakupan: panel diterapkan di MainLayout yang dipakai seluruh halaman publik dan admin. Beranda menyesuaikan panel bagian atas dan jaraknya agar tidak mengulang padding halaman.
+- PASS copy: pilihan deposit kendaraan tersedia dalam Indonesia dan English, dengan konfirmasi kendaraan melalui admin. Nominal deposit tunai tetap sesuai data yang ada.
+- PASS visual desktop: screenshot Edge pada `/information` menunjukkan panel luar, kartu dokumen/deposit, teks deposit kendaraan, dan kartu area tanpa teks terpotong.
+- PASS kontras: teks #525252 pada panel #fafafa diukur 7,49:1 dengan contrast-check.py.
+- PASS pemeriksaan otomatis: build, lint, tiga tes frontend, dan git diff --check lulus.
+- Batas verifikasi: perubahan responsif memakai padding 12/24/32 px; tampilan ponsel dan seluruh rute belum diamati ulang di browser pada tahap ini. Observasi terbaru tidak menggantikan batas pemeriksaan historis di bawah.
+
 ## Status terbaru: 19 November 2026
 
 Catatan di bawah menyimpan hasil pemeriksaan tiap tahap. Implementasi terbaru menggantikan galeri statis dan kontrol slideshow yang disebut pada tahap awal: galeri beranda kini otomatis setiap lima detik tanpa tombol jeda, geser, atau penghitung, sesuai permintaan pemilik. Hover, fokus keyboard, tab tersembunyi, dan reduced motion tetap menghentikan pergantian foto.

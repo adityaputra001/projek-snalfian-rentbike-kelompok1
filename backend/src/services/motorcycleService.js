@@ -1,6 +1,7 @@
 const prisma = require('../lib/prisma')
 const { validateCatalog, positiveId, imageSelection, badRequest } = require('../lib/catalogValidation')
 const { removeUploads } = require('../lib/uploadFiles')
+const { activeMotorcycleStatuses } = require('../lib/motorcycleStatus')
 
 const include = { images: true, location: { select: { id: true, name: true, address: true } } }
 
@@ -17,9 +18,12 @@ function toMotorcycleResponse(motorcycle) {
   }
 }
 
-async function getAllMotorcycles() {
-  const motorcycles = await prisma.motorcycle.findMany({ include, orderBy: { createdAt: 'desc' } })
-  return motorcycles.map(toMotorcycleResponse)
+async function getAllMotorcycles(managed = false) {
+  const motorcycles = await prisma.motorcycle.findMany({
+    ...(managed ? {} : { where: { status: { in: activeMotorcycleStatuses }, code: { not: null }, NOT: { code: '' } } }),
+    include, orderBy: { createdAt: 'desc' },
+  })
+  return motorcycles.filter(unit => managed || unit.code?.trim()).map(toMotorcycleResponse)
 }
 
 async function createMotorcycle(body, files = []) {
@@ -49,6 +53,9 @@ async function updateMotorcycle(id, body, files = []) {
   const result = await prisma.$transaction(async tx => {
     const current = await tx.motorcycle.findUnique({ where: { id: motorcycleId }, include: { images: true } })
     if (!current) throw Object.assign(new Error('Motorcycle not found'), { statusCode: 404 })
+    if (!activeMotorcycleStatuses.includes(current.status) && !data.status) {
+      throw badRequest('Confirm the unit condition and choose an active status')
+    }
     const selection = imageSelection(body, files, current.images)
     const retained = selection.keepIds.map(imageId => current.images.find(image => image.id === imageId))
     // Preserve the current cover unless the caller explicitly selects a new one.

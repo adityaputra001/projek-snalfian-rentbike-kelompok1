@@ -11,6 +11,7 @@ router.get('/models', async (req, res) => {
   res.json({ status: 'success', data: models })
 })
 
+router.get('/manage', requireSession, requirePasswordChanged, motorcycleController.getManagedMotorcycles)
 router.get('/', motorcycleController.getMotorcycles)
 router.post(
   '/',

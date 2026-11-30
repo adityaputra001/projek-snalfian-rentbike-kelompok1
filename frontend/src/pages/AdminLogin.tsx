@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAdmin } from '@/auth/adminContext'
 import { useLanguage } from '@/i18n/languageContext'
 import { Button } from '@/components/ui/button'
+import { AdminAccessSkeleton } from '@/auth/AdminAccessSkeleton'
 
 export function AdminLogin({ passwordChange = false }: { passwordChange?: boolean }) {
   const { user, loading, login, changePassword } = useAdmin()
@@ -19,7 +20,7 @@ export function AdminLogin({ passwordChange = false }: { passwordChange?: boolea
   const requested = location.state?.returnTo
   const returnTo = typeof requested === 'string' && /^\/motor(?:\/|$)/.test(requested) ? requested : '/motor'
 
-  if (loading) return <div role="status" className="py-10"><h1 className="text-xl font-semibold">{t('Checking admin access')}</h1></div>
+  if (loading) return <AdminAccessSkeleton />
   if (!passwordChange && user) return <Navigate to={user.mustChangePassword ? '/admin/password' : returnTo} replace />
   if (passwordChange && !user) return <Navigate to="/admin/login" replace />
 

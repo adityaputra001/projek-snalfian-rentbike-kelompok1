@@ -7,6 +7,9 @@ import { Button } from '@/components/ui/button'
 import { CatalogCard } from '@/components/catalog/CatalogCard'
 import { useMotorcycleCatalogs } from '@/hooks/useMotorcycleCatalogs'
 import { HomeGallery } from '@/components/catalog/HomeGallery'
+import { CatalogGridSkeleton } from '@/components/catalog/CatalogSkeleton'
+import { Skeleton } from '@/components/ui/skeleton'
+import { rentalInformation } from '@/data/rentalInformation'
 
 export function Dashboard() {
   const { t } = useLanguage()
@@ -31,11 +34,11 @@ export function Dashboard() {
   }
 
   return (
-    <div>
-      <section className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:px-8 lg:py-16">
+    <div className="space-y-8 sm:space-y-10">
+      <section className="rounded-xl border border-neutral-200 bg-white">
+        <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div>
-            <p className="text-sm font-medium text-[#166534]">Jakarta - Tangerang</p>
+            <p className="text-sm font-medium text-[#166534]">{rentalInformation.serviceArea}</p>
             <h1 className="mt-4 max-w-xl text-[clamp(2.25rem,4.5vw,4rem)] font-semibold leading-[1.08] tracking-tight text-neutral-950">{t('Home rental heading')}</h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-neutral-600">{t('Home rental description')}</p>
             <form className="mt-7" onSubmit={submitSearch}>
@@ -57,16 +60,16 @@ export function Dashboard() {
               <div><dt className="text-neutral-600">{t('Operating hours')}</dt><dd className="mt-1 font-medium">08.00 - 22.00 WIB</dd></div>
             </dl>
           </div>
-          <HomeGallery photos={photos} />
+          {isLoading && !catalogs.length ? <div role="status" aria-busy="true" aria-label={t('Loading units')}><span className="sr-only">{t('Loading units')}</span><Skeleton className="aspect-[4/3] w-full rounded-xl lg:aspect-[1.05/1]" /></div> : <HomeGallery photos={photos} />}
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div><h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('Pilihan unit terbaru')}</h2><p className="mt-2 max-w-xl text-sm leading-6 text-neutral-600">{t('Home inventory description')}</p></div>
           <Link to="/motor" className="inline-flex min-h-11 items-center rounded-lg border border-neutral-400 bg-white px-4 text-sm font-semibold hover:border-neutral-800">{t('View full catalog')}</Link>
         </div>
         {error ? <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800"><p>{t('Gagal mengambil katalog dari database.')}</p><Button variant="outline" disabled={isLoading} onClick={refresh}>{t('Retry')}</Button></div> : null}
-        {isLoading && !catalogs.length ? <p role="status" className="rounded-lg border border-neutral-200 bg-white p-6 text-neutral-600">{t('Loading units')}</p> : null}
+        {isLoading && !catalogs.length ? <CatalogGridSkeleton label={t('Loading units')} count={3} /> : null}
         {!isLoading && !error && !catalogs.length ? <p className="rounded-lg border border-neutral-200 bg-white p-6 text-neutral-600">{t('No catalog units yet')}</p> : null}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map(catalog => <CatalogCard key={catalog.id} motorcycle={catalog} onViewDetail={unit => navigate(`/motor/${unit.apiId}`)} />)}

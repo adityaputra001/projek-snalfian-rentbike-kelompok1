@@ -1,3 +1,5 @@
+const { activeMotorcycleStatuses } = require('./motorcycleStatus')
+
 function badRequest(message) {
   return Object.assign(new Error(message), { statusCode: 400 })
 }
@@ -17,7 +19,7 @@ function validateCatalog(body = {}) {
   }
   data.category = data.category.toUpperCase()
   if (body.status !== undefined) {
-    if (!['AVAILABLE', 'BOOKED', 'RENTED', 'MAINTENANCE', 'INACTIVE'].includes(body.status)) throw badRequest('Invalid motorcycle status')
+    if (!activeMotorcycleStatuses.includes(body.status)) throw badRequest('Invalid motorcycle status')
     data.status = body.status
   }
   for (const field of ['engineCc', 'year', 'pricePerDay', 'weekendPrice', 'deposit']) {

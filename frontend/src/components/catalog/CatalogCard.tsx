@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/button'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { AvailabilityBadge } from './AvailabilityBadge'
+import { getMotorcycleStatusPresentation } from '@/data/motorcycleStatus'
 
 type CatalogCardProps = {
   motorcycle: CatalogMotorcycle
@@ -54,7 +55,7 @@ export function CatalogCard({
   }
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400">
+    <article style={{ borderLeftColor: getMotorcycleStatusPresentation(motorcycle.status).color }} className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-l-4 border-neutral-200 bg-white transition-colors hover:border-neutral-400">
       <div
         className="relative flex w-full items-center justify-center overflow-hidden bg-neutral-100"
         style={{ aspectRatio: '4 / 3' }}
@@ -82,7 +83,7 @@ export function CatalogCard({
             {motorcycle.category}
           </span>
           <span className="break-words rounded-md bg-neutral-950 px-2.5 py-1.5 text-xs font-semibold text-white">
-            {t("CODE:")} {motorcycle.code}
+            {t("CODE:")} {motorcycle.code || t('Code not set')}
           </span>
         </div>
 

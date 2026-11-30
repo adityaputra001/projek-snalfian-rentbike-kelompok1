@@ -1,0 +1,120 @@
+---
+title: ERD Snalfian Rent Bike - skema aktual 26 November 2026
+---
+%% Semua tabel aplikasi dan tabel teknis ditemukan dari metadata baca saja.
+%% NULL/NOT NULL adalah nullability database; seluruh FK bersifat wajib di sisi anak.
+%% TIMESTAMP_3 = TIMESTAMP(3) WITHOUT TIME ZONE; TIMESTAMP_6_TZ = WITH TIME ZONE.
+%% Tabel referensi model, throttle, dan riwayat tidak memiliki FK lain.
+erDiagram
+    direction LR
+    Location {
+        INTEGER id PK "NOT NULL"
+        TEXT name UK "NOT NULL"
+        TEXT address "NOT NULL"
+        TIMESTAMP_3 createdAt "NOT NULL"
+        TIMESTAMP_3 updatedAt "NOT NULL"
+    }
+    Motorcycle {
+        INTEGER id PK "NOT NULL"
+        TEXT name "NOT NULL"
+        TEXT brand "NOT NULL"
+        TEXT model "NOT NULL"
+        INTEGER engineCc "NOT NULL"
+        NUMERIC_12_2 pricePerDay "NOT NULL"
+        TEXT description "NULL"
+        TEXT imageUrl "NULL"
+        MotorcycleStatus status "NOT NULL"
+        INTEGER locationId FK "NOT NULL"
+        TIMESTAMP_3 createdAt "NOT NULL"
+        TIMESTAMP_3 updatedAt "NOT NULL"
+        TEXT code UK "NULL"
+        NUMERIC_12_2 deposit "NULL"
+        TEXT note "NULL"
+        TEXT serviceArea "NULL"
+        TEXT usageMode "NULL"
+        NUMERIC_12_2 weekendPrice "NULL"
+        INTEGER year "NULL"
+        TEXT category "NULL"
+    }
+    MotorcycleImage {
+        INTEGER id PK "NOT NULL"
+        INTEGER motorcycleId FK "NOT NULL"
+        TEXT imageUrl "NOT NULL"
+        BOOLEAN isCover "NOT NULL"
+        INTEGER sortOrder "NOT NULL"
+        TIMESTAMP_3 createdAt "NOT NULL"
+    }
+    Customer {
+        INTEGER id PK "NOT NULL"
+        TEXT fullName "NOT NULL"
+        TEXT phone "NOT NULL"
+        TEXT email UK "NULL"
+        TIMESTAMP_3 birthDate "NULL"
+        TIMESTAMP_3 createdAt "NOT NULL"
+        TIMESTAMP_3 updatedAt "NOT NULL"
+    }
+    Booking {
+        INTEGER id PK "NOT NULL"
+        INTEGER customerId FK "NOT NULL"
+        INTEGER motorcycleId FK "NOT NULL"
+        TIMESTAMP_3 startDate "NOT NULL"
+        TIMESTAMP_3 endDate "NOT NULL"
+        BookingStatus status "NOT NULL"
+        NUMERIC_12_2 totalPrice "NOT NULL"
+        TIMESTAMP_3 createdAt "NOT NULL"
+        TIMESTAMP_3 updatedAt "NOT NULL"
+    }
+    MotorcycleModel {
+        INTEGER id PK "NOT NULL"
+        TEXT slug UK "NOT NULL"
+        TEXT brand "NOT NULL"
+        TEXT model "NOT NULL"
+        TEXT category "NOT NULL"
+        INTEGER engineCc "NOT NULL"
+        TEXT[] aliases "NOT NULL"
+        TEXT variantNote "NOT NULL"
+        TEXT sourceUrl "NOT NULL"
+        TIMESTAMP_3 checkedAt "NOT NULL"
+    }
+    AdminUser {
+        INTEGER id PK "NOT NULL"
+        TEXT username UK "NOT NULL"
+        TEXT passwordHash "NOT NULL"
+        BOOLEAN mustChangePassword "NOT NULL"
+        TIMESTAMP_3 createdAt "NOT NULL"
+    }
+    AdminSession {
+        TEXT tokenHash PK "NOT NULL"
+        INTEGER userId FK "NOT NULL"
+        TIMESTAMP_3 expiresAt "NOT NULL"
+    }
+    AdminLoginThrottle {
+        TEXT key PK "NOT NULL"
+        INTEGER attempts "NOT NULL"
+        TIMESTAMP_3 expiresAt "NOT NULL"
+    }
+    _prisma_migrations {
+        VARCHAR_36 id PK "NOT NULL"
+        VARCHAR_64 checksum "NOT NULL"
+        TIMESTAMP_6_TZ finished_at "NULL"
+        VARCHAR_255 migration_name "NOT NULL"
+        TEXT logs "NULL"
+        TIMESTAMP_6_TZ rolled_back_at "NULL"
+        TIMESTAMP_6_TZ started_at "NOT NULL"
+        INTEGER applied_steps_count "NOT NULL"
+    }
+    MigrationHistoryArchive["migration_history_archive._prisma_migrations_archive_20261115"] {
+        VARCHAR_36 id "NULL"
+        VARCHAR_64 checksum "NULL"
+        TIMESTAMP_6_TZ finished_at "NULL"
+        VARCHAR_255 migration_name "NULL"
+        TEXT logs "NULL"
+        TIMESTAMP_6_TZ rolled_back_at "NULL"
+        TIMESTAMP_6_TZ started_at "NULL"
+        INTEGER applied_steps_count "NULL"
+    }
+    Location ||--o{ Motorcycle : "locationId"
+    Motorcycle ||--o{ MotorcycleImage : "motorcycleId"
+    Customer ||--o{ Booking : "customerId"
+    Motorcycle ||--o{ Booking : "motorcycleId"
+    AdminUser ||--o{ AdminSession : "userId"

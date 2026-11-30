@@ -1,11 +1,13 @@
 import { useLanguage } from '@/i18n/languageContext'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { CatalogCard } from '@/components/catalog/CatalogCard'
+import { CatalogGridSkeleton } from './CatalogSkeleton'
 
 type CatalogSectionProps = {
   title: string
   description: string
   motorcycles: CatalogMotorcycle[]
+  isLoading?: boolean
   onViewDetail?: (motorcycle: CatalogMotorcycle) => void
   onEdit?: (motorcycle: CatalogMotorcycle) => void
 }
@@ -14,6 +16,7 @@ export function CatalogSection({
   title,
   description,
   motorcycles,
+  isLoading = false,
   onViewDetail,
   onEdit,
 }: CatalogSectionProps) {
@@ -29,12 +32,12 @@ export function CatalogSection({
             {description}
           </p>
         </div>
-        <span className="w-fit rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-sm font-medium text-neutral-600">
+        {!isLoading ? <span className="w-fit rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-sm font-medium text-neutral-600">
           {motorcycles.length} {t("units")}
-        </span>
+        </span> : null}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {isLoading ? <CatalogGridSkeleton label={t('Loading catalog from database...')} /> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {motorcycles.map((motorcycle) => (
           <CatalogCard
             key={motorcycle.id}
@@ -43,7 +46,7 @@ export function CatalogSection({
             onEdit={onEdit}
           />
         ))}
-      </div>
+      </div>}
     </section>
   )
 }

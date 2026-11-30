@@ -1,5 +1,5 @@
 import { useLanguage } from '@/i18n/languageContext'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -12,91 +12,39 @@ import {
 import { CatalogSection } from '@/components/catalog/CatalogSection'
 import { AvailabilityBadge } from '@/components/catalog/AvailabilityBadge'
 import { UnitInquiry } from '@/components/catalog/UnitInquiry'
+import { CatalogDetailSkeleton } from '@/components/catalog/CatalogSkeleton'
 import { Button } from '@/components/ui/button'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { cn } from '@/lib/utils'
-import { getMotorcycleCatalogs } from '@/services/motorcycleApi'
+import { useMotorcycleCatalogs } from '@/hooks/useMotorcycleCatalogs'
 import { useAdmin } from '@/auth/adminContext'
+import { displayServiceArea } from '@/lib/serviceArea'
+import { availableFirst } from '@/lib/filterCatalogs'
 
 export function CatalogDetailPage() {
+  const { id } = useParams()
+  return <CatalogDetailContent key={id} />
+}
+
+function CatalogDetailContent() {
   const { t } = useLanguage()
   const { user } = useAdmin()
   const isAdmin = Boolean(user && !user.mustChangePassword)
   const navigate = useNavigate()
   const { id } = useParams()
   const catalogId = id ? Number(id) : null
-  const [catalog, setCatalog] = useState<CatalogMotorcycle | null>(null)
-  const [relatedCatalogs, setRelatedCatalogs] = useState<CatalogMotorcycle[]>(
-    [],
-  )
+  const { catalogs, isLoading, error: loadError, lastChecked, refresh } = useMotorcycleCatalogs()
+  const catalog = catalogs.find(unit => unit.apiId === catalogId) || null
+  const relatedCatalogs = availableFirst([
+    ...catalogs.filter(unit => unit.apiId !== catalogId && unit.category === catalog?.category),
+    ...catalogs.filter(unit => unit.apiId !== catalogId && unit.category !== catalog?.category),
+  ]).slice(0, 3)
+  const error = loadError || (!isLoading && lastChecked && !catalog ? 'Catalog tidak ditemukan.' : '')
   const [activeImageIndex, setActiveImageIndex] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    let isMounted = true
-
-    async function loadCatalog() {
-      setCatalog(null)
-      setError('')
-      if (!catalogId) {
-        setError('Catalog tidak ditemukan.')
-        setIsLoading(false)
-        return
-      }
-
-      try {
-        setIsLoading(true)
-        const catalogs = await getMotorcycleCatalogs()
-        const selectedCatalog = catalogs.find(
-          (motorcycle) => motorcycle.apiId === catalogId,
-        )
-
-        if (!selectedCatalog) {
-          throw new Error('Catalog tidak ditemukan.')
-        }
-
-        const sameCategoryCatalogs = catalogs.filter(
-          (motorcycle) =>
-            motorcycle.apiId !== catalogId &&
-            motorcycle.category === selectedCatalog.category,
-        )
-        const otherCatalogs = catalogs.filter(
-          (motorcycle) =>
-            motorcycle.apiId !== catalogId &&
-            motorcycle.category !== selectedCatalog.category,
-        )
-
-        if (isMounted) {
-          setCatalog(selectedCatalog)
-          setRelatedCatalogs([...sameCategoryCatalogs, ...otherCatalogs].slice(0, 3))
-          setActiveImageIndex(0)
-          setError('')
-        }
-      } catch (loadError) {
-        if (isMounted) {
-          setError(
-            loadError instanceof Error
-              ? loadError.message
-              : 'Gagal mengambil detail kendaraan.',
-          )
-        }
-      } finally {
-        if (isMounted) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadCatalog()
-
-    return () => {
-      isMounted = false
-    }
-  }, [catalogId])
 
   const images = catalog?.images || []
-  const activeImage = images[activeImageIndex]
+  const safeImageIndex = activeImageIndex < images.length ? activeImageIndex : 0
+  const activeImage = images[safeImageIndex]
 
   function openCatalogDetail(selectedCatalog: CatalogMotorcycle) {
     if (selectedCatalog.apiId) {
@@ -149,21 +97,20 @@ export function CatalogDetailPage() {
         </div>
       </section>
 
-      {isLoading ? (
-        <div className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-500 shadow-sm">
-          {t("Loading detail kendaraan...")}
-        </div>
+      {isLoading && !catalog ? (
+        <CatalogDetailSkeleton label={t('Loading detail kendaraan...')} />
       ) : null}
 
       {error ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {t(error)}
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {t(error)} {lastChecked && loadError ? t('Availability stale warning') : ''}
+          <Button variant="outline" className="ml-3" disabled={isLoading} onClick={refresh}>{t('Retry')}</Button>
         </div>
       ) : null}
 
-      {catalog && catalog.apiId === catalogId && !isLoading ? (
+      {catalog && catalog.apiId === catalogId ? (
         <>
-          <section className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]">
+          <section className="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="space-y-4">
               <div
                 className="relative flex w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-200 bg-gradient-to-br from-neutral-950 via-neutral-800 to-emerald-950 shadow-sm"
@@ -207,10 +154,10 @@ export function CatalogDetailPage() {
                       type="button"
                       key={image}
                       aria-label={t('Select photo', { number: index + 1, name: catalog.name })}
-                      aria-pressed={index === activeImageIndex}
+                      aria-pressed={index === safeImageIndex}
                       className={cn(
                         'overflow-hidden rounded-lg border bg-white transition',
-                        index === activeImageIndex
+                        index === safeImageIndex
                           ? 'border-[#22c55e] ring-2 ring-[#22c55e]/25'
                           : 'border-neutral-200 hover:border-[#22c55e]',
                       )}
@@ -233,7 +180,8 @@ export function CatalogDetailPage() {
 
             <div className="space-y-4">
               <div className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
-                <h2 className="text-base font-semibold text-neutral-950">{t('Unit availability')}</h2>
+                <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-semibold text-neutral-950">{t('Unit availability')}</h2><Button variant="outline" disabled={isLoading} onClick={refresh}>{t('Refresh availability')}</Button></div>
+                {isLoading ? <p role="status" className="mt-3 text-sm text-neutral-600">{t('Refreshing availability')}</p> : null}
                 <div className="mt-4 flex flex-wrap gap-2">
                   <AvailabilityBadge status={catalog.status} />
                 </div>
@@ -258,7 +206,7 @@ export function CatalogDetailPage() {
                 <InfoCard
                   icon={<MapPin className="size-4" aria-hidden="true" />}
                   label={t("Area Pemakaian")}
-                  value={catalog.serviceArea || '-'}
+                  value={displayServiceArea(catalog.serviceArea || '-')}
                 />
               </div>
 
@@ -271,7 +219,7 @@ export function CatalogDetailPage() {
                 <div className="mt-4 space-y-3 text-sm leading-6 text-neutral-600">
                   {catalog.description.length ? (
                     catalog.description.map((description) => (
-                      <p key={description}>{description}</p>
+                      <p key={description}>{displayServiceArea(description)}</p>
                     ))
                   ) : (
                     <p>{t("Belum ada deskripsi tambahan.")}</p>

@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { NewCatalogForm } from '@/components/catalog/NewCatalogForm'
 import { Button } from '@/components/ui/button'
+import { CatalogFormSkeleton } from '@/components/catalog/CatalogSkeleton'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { getMotorcycleCatalogById } from '@/services/motorcycleApi'
 
@@ -36,7 +37,7 @@ export function CatalogFormPage() {
 
       try {
         setIsLoading(true)
-        const selectedCatalog = await getMotorcycleCatalogById(catalogId)
+        const selectedCatalog = await getMotorcycleCatalogById(catalogId, true)
 
         if (isMounted) {
           setCatalog(selectedCatalog)
@@ -94,9 +95,7 @@ export function CatalogFormPage() {
       </div>
 
       {isLoading ? (
-        <div className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-500 shadow-sm">
-          {t("Loading catalog data...")}
-        </div>
+        <CatalogFormSkeleton label={t('Loading catalog data...')} />
       ) : null}
 
       {error ? (

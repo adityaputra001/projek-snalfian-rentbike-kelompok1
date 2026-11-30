@@ -1,8 +1,7 @@
 import { useLanguage } from '@/i18n/languageContext'
-import { useMemo, useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
-  ListFilter,
   Plus,
   RefreshCw,
   Search,
@@ -11,10 +10,13 @@ import {
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { Button } from '@/components/ui/button'
 import { CatalogSection } from '@/components/catalog/CatalogSection'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useMotorcycleCatalogs } from '@/hooks/useMotorcycleCatalogs'
 import { motorcycleStatuses } from '@/data/motorcycleStatus'
 import { filterCatalogs } from '@/lib/filterCatalogs'
 import { useAdmin } from '@/auth/adminContext'
+
+const CategoryFilter = lazy(() => import('@/components/catalog/CategoryFilter').then(module => ({ default: module.CategoryFilter })))
 
 export function Motor() {
   const { t, language } = useLanguage()
@@ -52,8 +54,8 @@ export function Motor() {
     [motorcycles],
   )
   const filteredMotorcycles = useMemo(
-    () => filterCatalogs(motorcycles, searchKeyword, selectedCategory, selectedStatus),
-    [motorcycles, searchKeyword, selectedCategory, selectedStatus],
+    () => filterCatalogs(motorcycles, searchKeyword, categories.includes(selectedCategory) ? selectedCategory : 'ALL', selectedStatus),
+    [motorcycles, searchKeyword, categories, selectedCategory, selectedStatus],
   )
 
   function openNewCatalogForm() {
@@ -85,7 +87,8 @@ export function Motor() {
             </p>
           </div>
 
-          {isAdmin ? <div className="shrink-0">
+          {isAdmin ? <div className="flex shrink-0 flex-wrap gap-3">
+            <Link to="/motor/manage" className="inline-flex min-h-11 items-center rounded-lg border border-neutral-400 bg-white px-4 text-sm font-semibold">{t('Manage all units')}</Link>
             <Button
               type="button"
               variant="outline"
@@ -122,14 +125,10 @@ export function Motor() {
         </div>
       ) : null}
 
-      {isLoading ? (
-        <div role="status" className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-600">
-          {t("Loading catalog from database...")}
-        </div>
-      ) : null}
+      {isLoading && lastChecked ? <p role="status" className="text-sm text-neutral-600">{t('Refreshing availability')}</p> : null}
 
       <section aria-label={t('Catalog filters')} className="rounded-xl border border-neutral-200 bg-white p-4 sm:p-5">
-        <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
           <label className="relative block min-w-0 flex-1">
             <span className="mb-2 block text-sm font-semibold">{t('Cari motor')}</span>
             <span className="relative block">
@@ -158,40 +157,9 @@ export function Motor() {
             </span>
           </label>
 
-          <div className="flex min-w-fit items-center gap-2 text-sm font-semibold text-[#0a0a0a]">
-            <ListFilter className="size-4 text-[#15803d]" aria-hidden="true" />
-            <span>{t("Category")}</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-pressed={selectedCategory === 'ALL'}
-              className={
-                selectedCategory === 'ALL'
-                  ? 'min-h-11 rounded-lg border border-neutral-950 bg-neutral-950 px-3 text-sm font-semibold text-white'
-                  : 'min-h-11 rounded-lg border border-neutral-400 bg-white px-3 text-sm font-medium text-neutral-700 hover:border-neutral-800'
-              }
-              onClick={() => setSelectedCategory('ALL')}
-            >
-              {t("All")}
-            </button>
-            {categories.map((category) => (
-              <button
-                type="button"
-                key={category}
-                aria-pressed={selectedCategory === category}
-                className={
-                  selectedCategory === category
-                    ? 'min-h-11 rounded-lg border border-neutral-950 bg-neutral-950 px-3 text-sm font-semibold text-white'
-                    : 'min-h-11 rounded-lg border border-neutral-400 bg-white px-3 text-sm font-medium text-neutral-700 hover:border-neutral-800'
-                }
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <Suspense fallback={<div><span className="mb-2 block text-sm font-semibold">{t('Category')}</span><Skeleton className="h-12" /></div>}>
+            <CategoryFilter categories={categories} value={selectedCategory} onChange={setSelectedCategory} disabled={isLoading && !lastChecked} />
+          </Suspense>
 
         </div>
         <div className="mt-4 flex flex-col gap-3 border-t border-neutral-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
@@ -213,9 +181,10 @@ export function Motor() {
 
       {!isLoading && !error && !filteredMotorcycles.length ? <p className="rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-500">{t('No units match')}</p> : null}
       <CatalogSection
-        title={selectedCategory === 'ALL' ? t('Catalog results') : selectedCategory}
+        title={categories.includes(selectedCategory) ? selectedCategory : t('Catalog results')}
         description={t('Catalog results description')}
         motorcycles={filteredMotorcycles}
+        isLoading={isLoading && !lastChecked}
         onViewDetail={openCatalogDetail}
         onEdit={isAdmin ? openEditCatalogForm : undefined}
       />

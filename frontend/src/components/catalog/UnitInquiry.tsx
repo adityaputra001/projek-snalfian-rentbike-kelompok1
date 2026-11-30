@@ -25,6 +25,10 @@ export function UnitInquiry({ motorcycle }: { motorcycle: Pick<CatalogMotorcycle
         {t('Ask about this unit')}
       </a>
       <p className="mt-3 text-sm leading-6 text-neutral-600">{t('Unit inquiry help')}</p>
+      <ul className="mt-4 list-disc space-y-2 border-t border-neutral-200 pl-4 pt-4 text-sm leading-6 text-neutral-600">
+        <li>{t('Delivery distance policy', { distance: rentalInformation.freeDeliveryKm })}</li>
+        <li>{t('Outside area surcharge')}</li>
+      </ul>
     </div>
   )
 }

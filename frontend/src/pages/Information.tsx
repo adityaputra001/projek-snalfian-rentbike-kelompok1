@@ -37,12 +37,21 @@ export function Information() {
           <p className="mt-4 text-sm text-neutral-600">{t('Typical deposit')}</p>
           <p className="mt-1 break-words text-3xl font-semibold tabular-nums">{money(rentalInformation.typicalDeposit)}</p>
           <p className="mt-4 text-sm leading-7 text-neutral-600">{t('Deposit varies by motorcycle')}</p>
+          <div className="mt-5 border-t border-neutral-200 pt-5">
+            <h3 className="font-semibold">{t('Vehicle as deposit')}</h3>
+            <p className="mt-2 text-sm leading-7 text-neutral-600">{t('Vehicle deposit confirmation')}</p>
+          </div>
         </article>
       </section>
       <section className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-7">
         <h2 className="text-xl font-semibold tracking-tight">{t('Area Pemakaian')}</h2>
         <p className="mt-3 font-semibold">{rentalInformation.serviceArea}</p>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-neutral-600">{t('Outside area surcharge')}</p>
+      </section>
+      <section className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-7">
+        <h2 className="text-xl font-semibold tracking-tight">{t('Delivery policy')}</h2>
+        <p className="mt-3 font-semibold">{t('Free delivery distance', { distance: rentalInformation.freeDeliveryKm })}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-neutral-600">{t('Delivery distance policy', { distance: rentalInformation.freeDeliveryKm })}</p>
       </section>
       <section aria-labelledby="rental-policy-heading">
         <h2 id="rental-policy-heading" className="text-2xl font-semibold tracking-tight">{t('Rental terms')}</h2>

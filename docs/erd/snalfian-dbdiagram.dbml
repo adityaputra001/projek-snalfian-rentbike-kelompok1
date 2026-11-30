@@ -1,0 +1,201 @@
+// Tempel seluruh isi berkas ini ke editor https://dbdiagram.io
+// Sumber: schema-evidence.json; verifikasi database lokal 26 November 2026.
+// 9 tabel aplikasi + 2 tabel teknis; 84 kolom; 5 FK; 2 enum.
+// Seluruh FK wajib pada anak. Parent tetap dapat memiliki 0..N anak.
+// Hanya menggambarkan implementasi; bukan script migration untuk dijalankan.
+// Sintaks: https://dbml.dbdiagram.io/docs/
+Project SnalfianRentBike {
+  database_type: 'PostgreSQL'
+  Note: 'Skema aktual untuk Bab 3.1.4. Inti: Motorcycle, Location, MotorcycleImage. Tabel pendukung dan infrastruktur tetap dicantumkan. Tidak ada relasi model atau peran yang direka.'
+}
+
+Enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+Enum MotorcycleStatus {
+  AVAILABLE
+  RENTED
+  BOOKED
+  MAINTENANCE
+  INACTIVE
+}
+
+Table public.Location {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"Location_id_seq"\'::regclass)']
+  "name" text [not null]
+  "address" text [not null]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  "updatedAt" timestamp(3) [not null, note: '@updatedAt Prisma; bukan trigger atau default database.']
+
+  indexes {
+    name [name: 'Location_name_key', type: btree, unique]
+  }
+
+  Note: 'Lokasi penempatan unit; batas penelitian Bumi Indah bukan CHECK database. Koordinat peta tidak disimpan dalam tabel ini.'
+}
+
+Table public.Motorcycle {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"Motorcycle_id_seq"\'::regclass)']
+  "name" text [not null]
+  "brand" text [not null]
+  "model" text [not null]
+  "engineCc" integer [not null]
+  "pricePerDay" numeric(12,2) [not null]
+  "description" text [null]
+  "imageUrl" text [null]
+  "status" MotorcycleStatus [not null, default: 'AVAILABLE']
+  "locationId" integer [not null]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  "updatedAt" timestamp(3) [not null, note: '@updatedAt Prisma; bukan trigger atau default database.']
+  "code" text [null, note: 'Unique index, nullable di DB; wajib melalui API. Tidak case-insensitive.']
+  "deposit" numeric(12,2) [null]
+  "note" text [null]
+  "serviceArea" text [null]
+  "usageMode" text [null]
+  "weekendPrice" numeric(12,2) [null]
+  "year" integer [null]
+  "category" text [null]
+
+  indexes {
+    code [name: 'Motorcycle_code_key', type: btree, unique]
+  }
+
+  Note: 'Satu unit fisik per baris. code unik untuk nilai non-NULL; API mewajibkan pengisian. Tidak ada modelId atau histori status. Edit status memakai transaksi; edit lokasi belum diimplementasikan.'
+}
+
+Table public.MotorcycleImage {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"MotorcycleImage_id_seq"\'::regclass)']
+  "motorcycleId" integer [not null]
+  "imageUrl" text [not null]
+  "isCover" boolean [not null, default: false]
+  "sortOrder" integer [not null, default: 0]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+
+  Note: 'DB mengizinkan 0..N foto per unit. Batas 1..8 dan satu sampul merupakan aturan aplikasi, bukan constraint database. File foto berada di filesystem.'
+}
+
+Table public.Customer {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"Customer_id_seq"\'::regclass)']
+  "fullName" text [not null]
+  "phone" text [not null]
+  "email" text [null]
+  "birthDate" timestamp(3) [null]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  "updatedAt" timestamp(3) [not null, note: '@updatedAt Prisma; bukan trigger atau default database.']
+
+  indexes {
+    email [name: 'Customer_email_key', type: btree, unique]
+  }
+
+  Note: 'Tabel pendukung pemesanan tetap tersedia; API booking aktif belum ditemukan.'
+}
+
+Table public.Booking {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"Booking_id_seq"\'::regclass)']
+  "customerId" integer [not null]
+  "motorcycleId" integer [not null]
+  "startDate" timestamp(3) [not null]
+  "endDate" timestamp(3) [not null]
+  "status" BookingStatus [not null, default: 'PENDING']
+  "totalPrice" numeric(12,2) [not null]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  "updatedAt" timestamp(3) [not null, note: '@updatedAt Prisma; bukan trigger atau default database.']
+
+  Note: 'Struktur pemesanan pendukung. Tidak ada CHECK tanggal, pencegahan bentrok jadwal, atau sinkronisasi status unit otomatis.'
+}
+
+Table public.MotorcycleModel {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"MotorcycleModel_id_seq"\'::regclass)']
+  "slug" text [not null]
+  "brand" text [not null]
+  "model" text [not null]
+  "category" text [not null]
+  "engineCc" integer [not null]
+  "aliases" text[] [not null]
+  "variantNote" text [not null, default: '']
+  "sourceUrl" text [not null]
+  "checkedAt" timestamp(3) [not null]
+
+  indexes {
+    (brand, model) [name: 'MotorcycleModel_brand_model_idx', type: btree]
+    slug [name: 'MotorcycleModel_slug_key', type: btree, unique]
+  }
+
+  checks {
+    `"engineCc" > 0` [name: 'MotorcycleModel_engineCc_check']
+  }
+
+  Note: 'Referensi autofill; tidak memiliki FK ke Motorcycle. CHECK engineCc > 0 benar-benar ada pada database.'
+}
+
+Table public.AdminUser {
+  "id" integer [pk, not null, increment, note: 'SERIAL / INTEGER dengan default nextval(\'"AdminUser_id_seq"\'::regclass)']
+  "username" text [not null]
+  "passwordHash" text [not null]
+  "mustChangePassword" boolean [not null, default: false]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    username [name: 'AdminUser_username_key', type: btree, unique]
+  }
+
+  Note: 'Akun admin tanpa role atau locationId. Pembagian admin pusat dan staf lokasi belum diterapkan. passwordHash bukan kata sandi plaintext.'
+}
+
+Table public.AdminSession {
+  "tokenHash" text [pk, not null]
+  "userId" integer [not null]
+  "expiresAt" timestamp(3) [not null]
+
+  indexes {
+    "expiresAt" [name: 'AdminSession_expiresAt_idx', type: btree]
+  }
+
+  Note: 'Hash token sesi; satu akun bisa memiliki banyak sesi. Kedaluwarsa sesi diperiksa aplikasi.'
+}
+
+Table public.AdminLoginThrottle {
+  "key" text [pk, not null]
+  "attempts" integer [not null]
+  "expiresAt" timestamp(3) [not null]
+
+  Note: 'Penghitung percobaan login dengan kunci hash IP. Tidak ada FK ke akun.'
+}
+
+Table public._prisma_migrations {
+  "id" varchar(36) [pk, not null]
+  "checksum" varchar(64) [not null]
+  "finished_at" timestamptz(6) [null]
+  "migration_name" varchar(255) [not null]
+  "logs" text [null]
+  "rolled_back_at" timestamptz(6) [null]
+  "started_at" timestamptz(6) [not null, default: `now()`]
+  "applied_steps_count" integer [not null, default: 0]
+
+  Note: 'Tabel teknis Prisma; bukan entitas penelitian atau data bisnis.'
+}
+
+Table migration_history_archive._prisma_migrations_archive_20261115 {
+  "id" varchar(36) [null]
+  "checksum" varchar(64) [null]
+  "finished_at" timestamptz(6) [null]
+  "migration_name" varchar(255) [null]
+  "logs" text [null]
+  "rolled_back_at" timestamptz(6) [null]
+  "started_at" timestamptz(6) [null]
+  "applied_steps_count" integer [null]
+
+  Note: 'Arsip teknis migration lama. Tidak memiliki PK, FK, unique index, default, atau kolom NOT NULL.'
+}
+
+Ref AdminSession_userId_fkey: public.AdminSession.userId > public.AdminUser.id [delete: cascade, update: cascade]
+Ref Booking_customerId_fkey: public.Booking.customerId > public.Customer.id [delete: restrict, update: cascade]
+Ref Booking_motorcycleId_fkey: public.Booking.motorcycleId > public.Motorcycle.id [delete: restrict, update: cascade]
+Ref Motorcycle_locationId_fkey: public.Motorcycle.locationId > public.Location.id [delete: restrict, update: cascade]
+Ref MotorcycleImage_motorcycleId_fkey: public.MotorcycleImage.motorcycleId > public.Motorcycle.id [delete: cascade, update: cascade]

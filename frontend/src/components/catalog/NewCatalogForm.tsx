@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { ImagePlus, Save, Star, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   createMotorcycleCatalog,
   getMotorcycleCatalogs,
@@ -19,7 +20,9 @@ import {
 } from '@/services/motorcycleApi'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { cn } from '@/lib/utils'
-import { motorcycleStatuses } from '@/data/motorcycleStatus'
+import { isActiveMotorcycleStatus, motorcycleStatuses } from '@/data/motorcycleStatus'
+import { displayServiceArea } from '@/lib/serviceArea'
+import { AvailabilityBadge } from './AvailabilityBadge'
 import { applyModelReference, buildModelReferences, findModelReference, getModelVariantLabel, normalizeModel } from '@/data/motorcycleModels'
 import type { AutoValues, MotorcycleModelReference } from '@/data/motorcycleModels'
 
@@ -64,7 +67,7 @@ function getInitialForm(catalog?: CatalogMotorcycle | null) {
   }
 
   return {
-    status: catalog.status || 'AVAILABLE',
+    status: isActiveMotorcycleStatus(catalog.status) ? catalog.status : '',
     name: catalog.name,
     brand: catalog.brand || '',
     model: catalog.model || '',
@@ -97,6 +100,7 @@ export function NewCatalogForm({
   const [savedCatalogs, setSavedCatalogs] = useState<CatalogMotorcycle[]>([])
   const [manufacturerModels, setManufacturerModels] = useState<MotorcycleModelReference[]>([])
   const [referenceLoadFailed, setReferenceLoadFailed] = useState(false)
+  const [referencesLoading, setReferencesLoading] = useState(true)
   const [selectedReference, setSelectedReference] = useState<MotorcycleModelReference | null>(null)
   const autoValues = useRef<AutoValues>({})
   const references = useMemo(() => buildModelReferences(savedCatalogs, manufacturerModels), [savedCatalogs, manufacturerModels])
@@ -122,15 +126,18 @@ export function NewCatalogForm({
 
   useEffect(() => {
     const controller = new AbortController()
-    getMotorcycleCatalogs(controller.signal).then(catalogs => {
+    const catalogRequest = getMotorcycleCatalogs(controller.signal).then(catalogs => {
       if (!controller.signal.aborted) setSavedCatalogs(catalogs)
     }).catch(() => {
       if (!controller.signal.aborted) setReferenceLoadFailed(true)
     })
-    getMotorcycleModelReferences(controller.signal).then(models => {
+    const modelRequest = getMotorcycleModelReferences(controller.signal).then(models => {
       if (!controller.signal.aborted) setManufacturerModels(models)
     }).catch(() => {
       if (!controller.signal.aborted) setReferenceLoadFailed(true)
+    })
+    void Promise.all([catalogRequest, modelRequest]).then(() => {
+      if (!controller.signal.aborted) setReferencesLoading(false)
     })
     return () => controller.abort()
   }, [])
@@ -224,6 +231,7 @@ export function NewCatalogForm({
   }
 
   function validateForm() {
+    if (!isActiveMotorcycleStatus(form.status)) return 'Confirm the unit condition and choose an active status'
     if (!form.name.trim()) return 'Nama motor wajib diisi.'
     if (!form.category.trim()) return 'Kategori katalog wajib diisi.'
     if (!form.code.trim()) return 'Kode unit wajib diisi.'
@@ -320,6 +328,7 @@ export function NewCatalogForm({
             onChange={updateModel}
           />
           <p className="text-sm leading-6 text-neutral-600">{t('Model autofill help')}</p>
+          {referencesLoading ? <div role="status" aria-busy="true"><span className="sr-only">{t('Loading model references')}</span><div aria-hidden="true" className="grid gap-2 sm:grid-cols-2"><Skeleton className="h-14" /><Skeleton className="h-14" /></div></div> : null}
           {suggestions.length > 0 ? (
             <ul aria-label={t('Model suggestions')} className="grid max-h-72 gap-2 overflow-y-auto p-1 sm:grid-cols-2">
               {suggestions.map(reference => (
@@ -347,7 +356,9 @@ export function NewCatalogForm({
         <div className="grid gap-4 md:grid-cols-2">
           <label className="block space-y-2">
             <span className="text-sm font-semibold text-[#0a0a0a]">{t('Unit availability')}</span>
+            {isEditMode && !isActiveMotorcycleStatus(catalog?.status) ? <span className="block space-y-2 text-sm text-neutral-700"><AvailabilityBadge status={catalog?.status || null} /><span className="block">{t('Legacy status confirmation')}</span></span> : null}
             <select name="status" value={form.status} onChange={event => updateField('status', event.target.value)} className="h-11 w-full rounded-lg border border-neutral-500 bg-white px-3 text-sm">
+              <option value="" disabled>{t('Choose confirmed status')}</option>
               {motorcycleStatuses.map(status => <option key={status} value={status}>{t(`Availability ${status}`)}</option>)}
             </select>
           </label>
@@ -412,27 +423,27 @@ export function NewCatalogForm({
           />
           <Field
             label={t("Mode / Kategori Penggunaan")}
-            value={form.usageMode}
+            value={displayServiceArea(form.usageMode)}
             placeholder={t("")}
             onChange={(value) => updateField('usageMode', value)}
           />
           <Field
             label={t("Area Pemakaian")}
-            value={form.serviceArea}
-            placeholder={t("")}
+            value={displayServiceArea(form.serviceArea)}
+            placeholder={t('Service area example')}
             onChange={(value) => updateField('serviceArea', value)}
           />
         </div>
 
         <TextAreaField
           label={t("Deskripsi Motor")}
-          value={form.description}
+          value={displayServiceArea(form.description)}
           placeholder={t("deskripsi motor.")}
           onChange={(value) => updateField('description', value)}
         />
         <TextAreaField
           label={t("Catatan Tambahan")}
-          value={form.note}
+          value={displayServiceArea(form.note)}
           placeholder={t("(Luar JAKARTA ada biaya tambahan)")}
           onChange={(value) => updateField('note', value)}
         />

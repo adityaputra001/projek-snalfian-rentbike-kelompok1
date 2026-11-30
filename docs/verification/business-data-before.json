@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-27",
+  "fingerprints": {
+    "Motorcycle": {
+      "rows": 11,
+      "digest": "28c2e458ff787ee60dd99d9feb4395cb"
+    },
+    "MotorcycleImage": {
+      "rows": 11,
+      "digest": "ba1ac4d7917a505e4c359bd08aca544a"
+    },
+    "Location": {
+      "rows": 3,
+      "digest": "15efccf5cbfb5fe4dc84741e638b1836"
+    },
+    "migrations": {
+      "rows": 4,
+      "digest": "18b83762e68e4c286afbe2f59acb2e38"
+    }
+  },
+  "sequences": [
+    {
+      "sequencename": "AdminUser_id_seq",
+      "last_value": "1"
+    },
+    {
+      "sequencename": "Booking_id_seq",
+      "last_value": null
+    },
+    {
+      "sequencename": "Customer_id_seq",
+      "last_value": null
+    },
+    {
+      "sequencename": "Location_id_seq",
+      "last_value": "3"
+    },
+    {
+      "sequencename": "MotorcycleImage_id_seq",
+      "last_value": "22"
+    },
+    {
+      "sequencename": "MotorcycleModel_id_seq",
+      "last_value": "83"
+    },
+    {
+      "sequencename": "Motorcycle_id_seq",
+      "last_value": "17"
+    }
+  ],
+  "statuses": [
+    {
+      "status": "AVAILABLE",
+      "units": 10
+    },
+    {
+      "status": "RENTED",
+      "units": 1
+    }
+  ],
+  "areaSources": {
+    "serviceArea": 0,
+    "description": 0,
+    "usageMode": 0,
+    "note": 0
+  },
+  "enums": [
+    "AVAILABLE",
+    "RENTED",
+    "BOOKED",
+    "MAINTENANCE",
+    "INACTIVE"
+  ]
+}

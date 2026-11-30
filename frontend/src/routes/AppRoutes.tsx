@@ -9,6 +9,7 @@ import { Motor } from '@/pages/Motor'
 import { AdminProvider } from '@/auth/AdminProvider'
 import { RequireAdmin } from '@/auth/RequireAdmin'
 import { AdminLogin } from '@/pages/AdminLogin'
+import { ManageCatalog } from '@/pages/ManageCatalog'
 
 export function AppRoutes() {
   return (
@@ -19,6 +20,7 @@ export function AppRoutes() {
         <Route path="motor" element={<Motor />} />
         <Route path="motor/:id" element={<CatalogDetailPage />} />
         <Route element={<RequireAdmin />}>
+          <Route path="motor/manage" element={<ManageCatalog />} />
           <Route path="motor/new" element={<CatalogFormPage />} />
           <Route path="motor/:id/edit" element={<CatalogFormPage />} />
         </Route>

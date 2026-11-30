@@ -1,0 +1,1999 @@
+{
+  "inspectionDate": "2026-11-26",
+  "method": "PostgreSQL metadata in REPEATABLE READ READ ONLY transaction; no business rows read",
+  "applicationSchema": "public",
+  "tables": [
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations"
+    }
+  ],
+  "columns": [
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": 36
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 2,
+      "column_name": "checksum",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": 64
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 3,
+      "column_name": "finished_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 6,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 4,
+      "column_name": "migration_name",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": 255
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 5,
+      "column_name": "logs",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 6,
+      "column_name": "rolled_back_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 6,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 7,
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 6,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "migration_history_archive",
+      "table_name": "_prisma_migrations_archive_20261115",
+      "ordinal_position": 8,
+      "column_name": "applied_steps_count",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "ordinal_position": 1,
+      "column_name": "key",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "ordinal_position": 2,
+      "column_name": "attempts",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "ordinal_position": 3,
+      "column_name": "expiresAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "ordinal_position": 1,
+      "column_name": "tokenHash",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "ordinal_position": 2,
+      "column_name": "userId",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "ordinal_position": 3,
+      "column_name": "expiresAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"AdminUser_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "ordinal_position": 2,
+      "column_name": "username",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "ordinal_position": 3,
+      "column_name": "passwordHash",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "ordinal_position": 4,
+      "column_name": "mustChangePassword",
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "ordinal_position": 5,
+      "column_name": "createdAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": "CURRENT_TIMESTAMP",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"Booking_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 2,
+      "column_name": "customerId",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 3,
+      "column_name": "motorcycleId",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 4,
+      "column_name": "startDate",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 5,
+      "column_name": "endDate",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 6,
+      "column_name": "status",
+      "data_type": "USER-DEFINED",
+      "udt_name": "BookingStatus",
+      "is_nullable": "NO",
+      "column_default": "'PENDING'::\"BookingStatus\"",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 7,
+      "column_name": "totalPrice",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 8,
+      "column_name": "createdAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": "CURRENT_TIMESTAMP",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "ordinal_position": 9,
+      "column_name": "updatedAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"Customer_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 2,
+      "column_name": "fullName",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 3,
+      "column_name": "phone",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 4,
+      "column_name": "email",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 5,
+      "column_name": "birthDate",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 6,
+      "column_name": "createdAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": "CURRENT_TIMESTAMP",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "ordinal_position": 7,
+      "column_name": "updatedAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"Location_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "ordinal_position": 2,
+      "column_name": "name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "ordinal_position": 3,
+      "column_name": "address",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "ordinal_position": 4,
+      "column_name": "createdAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": "CURRENT_TIMESTAMP",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "ordinal_position": 5,
+      "column_name": "updatedAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"Motorcycle_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 2,
+      "column_name": "name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 3,
+      "column_name": "brand",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 4,
+      "column_name": "model",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 5,
+      "column_name": "engineCc",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 6,
+      "column_name": "pricePerDay",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 7,
+      "column_name": "description",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 8,
+      "column_name": "imageUrl",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 9,
+      "column_name": "status",
+      "data_type": "USER-DEFINED",
+      "udt_name": "MotorcycleStatus",
+      "is_nullable": "NO",
+      "column_default": "'AVAILABLE'::\"MotorcycleStatus\"",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 10,
+      "column_name": "locationId",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 11,
+      "column_name": "createdAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": "CURRENT_TIMESTAMP",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 12,
+      "column_name": "updatedAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 13,
+      "column_name": "code",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 14,
+      "column_name": "deposit",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 15,
+      "column_name": "note",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 16,
+      "column_name": "serviceArea",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 17,
+      "column_name": "usageMode",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 18,
+      "column_name": "weekendPrice",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": 12,
+      "numeric_scale": 2,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 19,
+      "column_name": "year",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "ordinal_position": 20,
+      "column_name": "category",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"MotorcycleImage_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "ordinal_position": 2,
+      "column_name": "motorcycleId",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "ordinal_position": 3,
+      "column_name": "imageUrl",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "ordinal_position": 4,
+      "column_name": "isCover",
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "is_nullable": "NO",
+      "column_default": "false",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "ordinal_position": 5,
+      "column_name": "sortOrder",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "ordinal_position": 6,
+      "column_name": "createdAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": "CURRENT_TIMESTAMP",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('\"MotorcycleModel_id_seq\"'::regclass)",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 2,
+      "column_name": "slug",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 3,
+      "column_name": "brand",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 4,
+      "column_name": "model",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 5,
+      "column_name": "category",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 6,
+      "column_name": "engineCc",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 7,
+      "column_name": "aliases",
+      "data_type": "ARRAY",
+      "udt_name": "_text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 8,
+      "column_name": "variantNote",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": "''::text",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 9,
+      "column_name": "sourceUrl",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "ordinal_position": 10,
+      "column_name": "checkedAt",
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 3,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 1,
+      "column_name": "id",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": 36
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 2,
+      "column_name": "checksum",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": 64
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 3,
+      "column_name": "finished_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 6,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 4,
+      "column_name": "migration_name",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": 255
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 5,
+      "column_name": "logs",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 6,
+      "column_name": "rolled_back_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null,
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 6,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 7,
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "numeric_precision": null,
+      "numeric_scale": null,
+      "datetime_precision": 6,
+      "character_maximum_length": null
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "ordinal_position": 8,
+      "column_name": "applied_steps_count",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "0",
+      "numeric_precision": 32,
+      "numeric_scale": 0,
+      "datetime_precision": null,
+      "character_maximum_length": null
+    }
+  ],
+  "constraints": [
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "name": "AdminLoginThrottle_attempts_not_null",
+      "type": "n",
+      "definition": "NOT NULL attempts"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "name": "AdminLoginThrottle_expiresAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"expiresAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "name": "AdminLoginThrottle_key_not_null",
+      "type": "n",
+      "definition": "NOT NULL key"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "name": "AdminLoginThrottle_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (key)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_expiresAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"expiresAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (\"tokenHash\")"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_tokenHash_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"tokenHash\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_userId_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (\"userId\") REFERENCES \"AdminUser\"(id) ON UPDATE CASCADE ON DELETE CASCADE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_userId_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"userId\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_createdAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"createdAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_mustChangePassword_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"mustChangePassword\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_passwordHash_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"passwordHash\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_username_not_null",
+      "type": "n",
+      "definition": "NOT NULL username"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_createdAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"createdAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_customerId_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (\"customerId\") REFERENCES \"Customer\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_customerId_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"customerId\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_endDate_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"endDate\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_motorcycleId_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (\"motorcycleId\") REFERENCES \"Motorcycle\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_motorcycleId_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"motorcycleId\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_startDate_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"startDate\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_status_not_null",
+      "type": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_totalPrice_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"totalPrice\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_updatedAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"updatedAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_createdAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"createdAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_fullName_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"fullName\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_phone_not_null",
+      "type": "n",
+      "definition": "NOT NULL phone"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_updatedAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"updatedAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_address_not_null",
+      "type": "n",
+      "definition": "NOT NULL address"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_createdAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"createdAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_name_not_null",
+      "type": "n",
+      "definition": "NOT NULL name"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_updatedAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"updatedAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_brand_not_null",
+      "type": "n",
+      "definition": "NOT NULL brand"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_createdAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"createdAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_engineCc_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"engineCc\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_locationId_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (\"locationId\") REFERENCES \"Location\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_locationId_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"locationId\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_model_not_null",
+      "type": "n",
+      "definition": "NOT NULL model"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_name_not_null",
+      "type": "n",
+      "definition": "NOT NULL name"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_pricePerDay_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"pricePerDay\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_status_not_null",
+      "type": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_updatedAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"updatedAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_createdAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"createdAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_imageUrl_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"imageUrl\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_isCover_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"isCover\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_motorcycleId_fkey",
+      "type": "f",
+      "definition": "FOREIGN KEY (\"motorcycleId\") REFERENCES \"Motorcycle\"(id) ON UPDATE CASCADE ON DELETE CASCADE"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_motorcycleId_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"motorcycleId\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_sortOrder_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"sortOrder\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_aliases_not_null",
+      "type": "n",
+      "definition": "NOT NULL aliases"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_brand_not_null",
+      "type": "n",
+      "definition": "NOT NULL brand"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_category_not_null",
+      "type": "n",
+      "definition": "NOT NULL category"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_checkedAt_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"checkedAt\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_engineCc_check",
+      "type": "c",
+      "definition": "CHECK (\"engineCc\" > 0)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_engineCc_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"engineCc\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_model_not_null",
+      "type": "n",
+      "definition": "NOT NULL model"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_slug_not_null",
+      "type": "n",
+      "definition": "NOT NULL slug"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_sourceUrl_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"sourceUrl\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_variantNote_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"variantNote\""
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_applied_steps_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL applied_steps_count"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_checksum_not_null",
+      "type": "n",
+      "definition": "NOT NULL checksum"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_migration_name_not_null",
+      "type": "n",
+      "definition": "NOT NULL migration_name"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_started_at_not_null",
+      "type": "n",
+      "definition": "NOT NULL started_at"
+    }
+  ],
+  "indexes": [
+    {
+      "table_schema": "public",
+      "table_name": "AdminLoginThrottle",
+      "name": "AdminLoginThrottle_pkey",
+      "definition": "CREATE UNIQUE INDEX \"AdminLoginThrottle_pkey\" ON public.\"AdminLoginThrottle\" USING btree (key)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_expiresAt_idx",
+      "definition": "CREATE INDEX \"AdminSession_expiresAt_idx\" ON public.\"AdminSession\" USING btree (\"expiresAt\")"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminSession",
+      "name": "AdminSession_pkey",
+      "definition": "CREATE UNIQUE INDEX \"AdminSession_pkey\" ON public.\"AdminSession\" USING btree (\"tokenHash\")"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_pkey",
+      "definition": "CREATE UNIQUE INDEX \"AdminUser_pkey\" ON public.\"AdminUser\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "AdminUser",
+      "name": "AdminUser_username_key",
+      "definition": "CREATE UNIQUE INDEX \"AdminUser_username_key\" ON public.\"AdminUser\" USING btree (username)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Booking",
+      "name": "Booking_pkey",
+      "definition": "CREATE UNIQUE INDEX \"Booking_pkey\" ON public.\"Booking\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_email_key",
+      "definition": "CREATE UNIQUE INDEX \"Customer_email_key\" ON public.\"Customer\" USING btree (email)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Customer",
+      "name": "Customer_pkey",
+      "definition": "CREATE UNIQUE INDEX \"Customer_pkey\" ON public.\"Customer\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_name_key",
+      "definition": "CREATE UNIQUE INDEX \"Location_name_key\" ON public.\"Location\" USING btree (name)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Location",
+      "name": "Location_pkey",
+      "definition": "CREATE UNIQUE INDEX \"Location_pkey\" ON public.\"Location\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_code_key",
+      "definition": "CREATE UNIQUE INDEX \"Motorcycle_code_key\" ON public.\"Motorcycle\" USING btree (code)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Motorcycle",
+      "name": "Motorcycle_pkey",
+      "definition": "CREATE UNIQUE INDEX \"Motorcycle_pkey\" ON public.\"Motorcycle\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleImage",
+      "name": "MotorcycleImage_pkey",
+      "definition": "CREATE UNIQUE INDEX \"MotorcycleImage_pkey\" ON public.\"MotorcycleImage\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_brand_model_idx",
+      "definition": "CREATE INDEX \"MotorcycleModel_brand_model_idx\" ON public.\"MotorcycleModel\" USING btree (brand, model)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_pkey",
+      "definition": "CREATE UNIQUE INDEX \"MotorcycleModel_pkey\" ON public.\"MotorcycleModel\" USING btree (id)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "MotorcycleModel",
+      "name": "MotorcycleModel_slug_key",
+      "definition": "CREATE UNIQUE INDEX \"MotorcycleModel_slug_key\" ON public.\"MotorcycleModel\" USING btree (slug)"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "_prisma_migrations",
+      "name": "_prisma_migrations_pkey",
+      "definition": "CREATE UNIQUE INDEX _prisma_migrations_pkey ON public._prisma_migrations USING btree (id)"
+    }
+  ],
+  "enums": [
+    {
+      "enum_schema": "public",
+      "enum_name": "BookingStatus",
+      "value": "PENDING",
+      "sort_order": 1
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "BookingStatus",
+      "value": "APPROVED",
+      "sort_order": 2
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "BookingStatus",
+      "value": "REJECTED",
+      "sort_order": 3
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "BookingStatus",
+      "value": "ONGOING",
+      "sort_order": 4
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "BookingStatus",
+      "value": "COMPLETED",
+      "sort_order": 5
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "BookingStatus",
+      "value": "CANCELLED",
+      "sort_order": 6
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "MotorcycleStatus",
+      "value": "AVAILABLE",
+      "sort_order": 1
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "MotorcycleStatus",
+      "value": "RENTED",
+      "sort_order": 2
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "MotorcycleStatus",
+      "value": "BOOKED",
+      "sort_order": 3
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "MotorcycleStatus",
+      "value": "MAINTENANCE",
+      "sort_order": 4
+    },
+    {
+      "enum_schema": "public",
+      "enum_name": "MotorcycleStatus",
+      "value": "INACTIVE",
+      "sort_order": 5
+    }
+  ],
+  "triggers": [],
+  "migrations": [
+    {
+      "migration_name": "20260923000000_init_database",
+      "checksum": "6f99024ac6c9a8d225b74ad6ee8970e17b8b0fc783736cf143f2c6f98a41fec7",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261115000000_unique_motorcycle_code",
+      "checksum": "c6d729231360a433f79abbae67a4ba853d519051c3ded70680dcdcdb7290acc1",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261118000000_motorcycle_models",
+      "checksum": "85d8d157ab124a3c7153c3f6a268acc2375f6d33286ddf326327e0eb72615516",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261118010000_admin_auth",
+      "checksum": "23acde479152f9e6096e068c4c350e02a1d0dedc076340895eae2d2cb953526a",
+      "finished": true,
+      "rolled_back": false
+    }
+  ],
+  "sources": [
+    {
+      "file": "backend/prisma/schema.prisma",
+      "sha256": "77951799785037116634160e77b15e69accdb12f4430b30a45b7b819ffd7d5e0"
+    },
+    {
+      "file": "backend/prisma.config.ts",
+      "sha256": "a035e4cfabaf82af4123ce2921422b01154df018279544482b22a6167f295179"
+    },
+    {
+      "file": "backend/src/lib/prisma.js",
+      "sha256": "0afa06bd9d27c0f560277e1da37bf9983ed2d66b8d3cb04d2c4517984645e25c"
+    },
+    {
+      "file": "backend/prisma/migrations/20260923000000_init_database/migration.sql",
+      "sha256": "6f99024ac6c9a8d225b74ad6ee8970e17b8b0fc783736cf143f2c6f98a41fec7"
+    },
+    {
+      "file": "backend/prisma/migrations/20261115000000_unique_motorcycle_code/migration.sql",
+      "sha256": "c6d729231360a433f79abbae67a4ba853d519051c3ded70680dcdcdb7290acc1"
+    },
+    {
+      "file": "backend/prisma/migrations/20261118000000_motorcycle_models/migration.sql",
+      "sha256": "85d8d157ab124a3c7153c3f6a268acc2375f6d33286ddf326327e0eb72615516"
+    },
+    {
+      "file": "backend/prisma/migrations/20261118010000_admin_auth/migration.sql",
+      "sha256": "23acde479152f9e6096e068c4c350e02a1d0dedc076340895eae2d2cb953526a"
+    }
+  ]
+}

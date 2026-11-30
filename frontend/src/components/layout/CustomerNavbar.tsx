@@ -57,7 +57,7 @@ export function CustomerFooter() {
     <footer className="border-t border-neutral-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center lg:px-8">
         <div><p className="font-semibold">Snalfiann Rentbike</p><p className="mt-1 text-neutral-600">{t('Rental motor customer website.')}</p></div>
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-neutral-600"><Link to="/location" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Tangerang · JABODETABEK</Link><a href={rentalInformation.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-[#166534] underline-offset-4 hover:underline">WhatsApp {rentalInformation.phone}</a><Link to="/admin/login" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t('Admin login')}</Link></div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-neutral-600"><Link to="/location" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{rentalInformation.serviceArea}</Link><a href={rentalInformation.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-[#166534] underline-offset-4 hover:underline">WhatsApp {rentalInformation.phone}</a><Link to="/admin/login" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t('Admin login')}</Link></div>
       </div>
     </footer>
   )

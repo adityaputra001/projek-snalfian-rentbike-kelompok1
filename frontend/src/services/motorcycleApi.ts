@@ -1,7 +1,8 @@
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import type { MotorcycleModelReference } from '@/data/motorcycleModels'
-import { parseMotorcycleStatus } from '@/data/motorcycleStatus'
+import { isActiveMotorcycleStatus, parseMotorcycleStatus } from '@/data/motorcycleStatus'
 import { adminFetch } from './adminApi'
+import { availableFirst } from '@/lib/filterCatalogs'
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
@@ -121,7 +122,7 @@ export function mapApiMotorcycleToCatalog(
     model: motorcycle.model,
     year: motorcycle.year,
     engineCc: motorcycle.engineCc,
-    code: motorcycle.code || '-',
+    code: motorcycle.code || '',
     pricePerDayValue: motorcycle.pricePerDay,
     weekendPriceValue: motorcycle.weekendPrice,
     depositValue: motorcycle.deposit,
@@ -142,21 +143,23 @@ export function mapApiMotorcycleToCatalog(
   }
 }
 
-export async function getMotorcycleCatalogs(signal?: AbortSignal) {
-  const response = await fetch(`${API_BASE_URL}/api/motorcycles`, { signal, cache: 'no-store' })
+export async function getMotorcycleCatalogs(signal?: AbortSignal, { managed = false } = {}) {
+  const response = managed
+    ? await adminFetch('/api/motorcycles/manage', { signal, cache: 'no-store' })
+    : await fetch(`${API_BASE_URL}/api/motorcycles`, { signal, cache: 'no-store' })
   const result = (await response.json()) as ApiResponse<ApiMotorcycle[]>
 
   if (!response.ok) {
     throw new Error(result.message || 'Failed to load motorcycle catalogs')
   }
 
-  return result.data
-    .filter((motorcycle) => motorcycle.code)
-    .map(mapApiMotorcycleToCatalog)
+  return availableFirst(result.data
+    .filter((motorcycle) => managed || (motorcycle.code?.trim() && isActiveMotorcycleStatus(motorcycle.status)))
+    .map(mapApiMotorcycleToCatalog))
 }
 
-export async function getMotorcycleCatalogById(id: number) {
-  const catalogs = await getMotorcycleCatalogs()
+export async function getMotorcycleCatalogById(id: number, managed = false) {
+  const catalogs = await getMotorcycleCatalogs(undefined, { managed })
   const catalog = catalogs.find((motorcycle) => motorcycle.apiId === id)
 
   if (!catalog) {

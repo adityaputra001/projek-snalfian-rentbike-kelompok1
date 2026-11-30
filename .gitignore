@@ -10,3 +10,4 @@ uploads/
 *.p12
 *.pfx
 backend/.admin-initial.local
+docs/erd/_preview.png

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { CatalogMotorcycle } from '@/data/catalogData'
 import { getMotorcycleCatalogs } from '@/services/motorcycleApi'
 
-export function useMotorcycleCatalogs() {
+export function useMotorcycleCatalogs(managed = false) {
   const [catalogs, setCatalogs] = useState<CatalogMotorcycle[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -20,7 +20,7 @@ export function useMotorcycleCatalogs() {
       if (pending || controller.signal.aborted) return
       pending = true
       try {
-        const result = await getMotorcycleCatalogs(controller.signal)
+        const result = await getMotorcycleCatalogs(controller.signal, { managed })
         if (!controller.signal.aborted) {
           setCatalogs(result)
           setLastChecked(new Date())
@@ -42,7 +42,7 @@ export function useMotorcycleCatalogs() {
       window.clearInterval(interval)
       window.removeEventListener('focus', onFocus)
     }
-  }, [revision])
+  }, [revision, managed])
 
   return { catalogs, isLoading, error, lastChecked, refresh }
 }

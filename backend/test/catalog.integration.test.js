@@ -23,12 +23,10 @@ test('catalog HTTP lifecycle, upload cleanup, uniqueness and transaction rollbac
     // Clone structure only into a disposable schema; never run migrations or use source sequences.
     const sourceSchema = new URL(process.env.DATABASE_URL).searchParams.get('schema') || 'public'
     const quote = value => '"' + value.replaceAll('"', '""') + '"'
-    for (const enumName of ['MotorcycleStatus', 'BookingStatus']) {
-      const values = (await admin.query('SELECT e.enumlabel FROM pg_enum e JOIN pg_type t ON t.oid=e.enumtypid JOIN pg_namespace n ON n.oid=t.typnamespace WHERE n.nspname=$1 AND t.typname=$2 ORDER BY e.enumsortorder', [sourceSchema, enumName])).rows
-      assert.ok(values.length)
-      await admin.query(`CREATE TYPE ${quote(enumName)} AS ENUM (${values.map(row => "'" + row.enumlabel.replaceAll("'", "''") + "'").join(',')})`)
-    }
-    const tables = ['Location', 'Motorcycle', 'MotorcycleImage', 'Customer', 'Booking', 'MotorcycleModel', 'AdminUser', 'AdminSession', 'AdminLoginThrottle']
+    const values = (await admin.query('SELECT e.enumlabel FROM pg_enum e JOIN pg_type t ON t.oid=e.enumtypid JOIN pg_namespace n ON n.oid=t.typnamespace WHERE n.nspname=$1 AND t.typname=$2 ORDER BY e.enumsortorder', [sourceSchema, 'MotorcycleStatus'])).rows
+    assert.deepEqual(values.map(row => row.enumlabel), ['AVAILABLE', 'RENTED', 'MAINTENANCE'])
+    await admin.query(`CREATE TYPE "MotorcycleStatus" AS ENUM (${values.map(row => "'" + row.enumlabel + "'").join(',')})`)
+    const tables = ['Location', 'Motorcycle', 'MotorcycleImage', 'MotorcycleModel', 'AdminUser', 'AdminSession', 'AdminLoginThrottle']
     for (const table of tables) {
       await admin.query(`CREATE TABLE ${quote(table)} (LIKE ${quote(sourceSchema)}.${quote(table)} INCLUDING ALL)`)
       if (!['AdminSession', 'AdminLoginThrottle'].includes(table)) {
@@ -37,12 +35,10 @@ test('catalog HTTP lifecycle, upload cleanup, uniqueness and transaction rollbac
         await admin.query(`ALTER TABLE ${quote(table)} ALTER COLUMN id SET DEFAULT nextval('${seq}')`)
       }
     }
-    for (const [table, enumName, defaultValue] of [['Motorcycle', 'MotorcycleStatus', 'AVAILABLE'], ['Booking', 'BookingStatus', 'PENDING']]) {
-      await admin.query(`ALTER TABLE ${quote(table)} ALTER COLUMN status DROP DEFAULT`)
-      await admin.query(`ALTER TABLE ${quote(table)} ALTER COLUMN status TYPE ${quote(enumName)} USING status::text::${quote(enumName)}`)
-      await admin.query(`ALTER TABLE ${quote(table)} ALTER COLUMN status SET DEFAULT '${defaultValue}'::${quote(enumName)}`)
-    }
-    for (const [child, fk, parent, onDelete] of [['Motorcycle', 'locationId', 'Location', 'RESTRICT'], ['MotorcycleImage', 'motorcycleId', 'Motorcycle', 'CASCADE'], ['Booking', 'customerId', 'Customer', 'RESTRICT'], ['Booking', 'motorcycleId', 'Motorcycle', 'RESTRICT'], ['AdminSession', 'userId', 'AdminUser', 'CASCADE']]) {
+    await admin.query('ALTER TABLE "Motorcycle" ALTER COLUMN status DROP DEFAULT')
+    await admin.query('ALTER TABLE "Motorcycle" ALTER COLUMN status TYPE "MotorcycleStatus" USING status::text::"MotorcycleStatus"')
+    await admin.query(`ALTER TABLE "Motorcycle" ALTER COLUMN status SET DEFAULT 'AVAILABLE'::"MotorcycleStatus"`)
+    for (const [child, fk, parent, onDelete] of [['Motorcycle', 'locationId', 'Location', 'RESTRICT'], ['MotorcycleImage', 'motorcycleId', 'Motorcycle', 'CASCADE'], ['AdminSession', 'userId', 'AdminUser', 'CASCADE']]) {
       await admin.query(`ALTER TABLE ${quote(child)} ADD FOREIGN KEY (${quote(fk)}) REFERENCES ${quote(parent)}(id) ON DELETE ${onDelete} ON UPDATE CASCADE`)
     }
     // All app queries use this separate, disposable schema.
@@ -184,30 +180,23 @@ test('catalog HTTP lifecycle, upload cleanup, uniqueness and transaction rollbac
       assert.equal((await request('POST', '', { ...valid, code: `REJECT_${status}`, status }, [{}])).status, 400)
       assert.equal((await request('PUT', `/${id}`, { ...valid, status })).status, 400)
     }
-    const sample = await prisma.motorcycle.findUnique({ where: { id } })
-    const { id: ignoredId, ...legacyData } = sample
-    const legacyImage = { imageUrl: sample.imageUrl, isCover: true, sortOrder: 0 }
-    const legacy = await prisma.motorcycle.create({ data: { ...legacyData, code: 'LEGACY_BOOKED', status: 'BOOKED', images: { create: legacyImage } } })
-    const inactive = await prisma.motorcycle.create({ data: { ...legacyData, code: 'LEGACY_INACTIVE', status: 'INACTIVE', images: { create: legacyImage } } })
-    const publicBeforeReview = (await (await fetch(base)).json()).data
-    assert.ok(!publicBeforeReview.some(unit => [legacy.id, inactive.id].includes(unit.id)))
+    await assert.rejects(
+      admin.query('UPDATE "Motorcycle" SET code = NULL WHERE id = $1', [id]),
+      { code: '23502' },
+      'PostgreSQL must enforce NOT NULL independently of API validation',
+    )
     assert.equal((await fetch(`${base}/manage`)).status, 401)
     const managedResponse = await fetch(`${base}/manage`, { headers: { Cookie: cookie } })
     assert.equal(managedResponse.status, 200)
     const managed = (await managedResponse.json()).data
-    assert.equal(managed.find(unit => unit.id === legacy.id).status, 'BOOKED')
-    assert.equal(managed.find(unit => unit.id === inactive.id).status, 'INACTIVE')
-    assert.equal((await request('PUT', `/${legacy.id}`, { ...valid, code: 'LEGACY_BOOKED' })).status, 400)
-    assert.equal((await prisma.motorcycle.findUnique({ where: { id: legacy.id } })).status, 'BOOKED')
-    assert.equal((await request('PUT', `/${legacy.id}`, { ...valid, code: 'LEGACY_BOOKED', status: 'MAINTENANCE' })).status, 200)
-    assert.equal((await (await fetch(base)).json()).data.find(unit => unit.id === legacy.id).status, 'MAINTENANCE')
+    assert.equal(managed.find(unit => unit.id === id).code, valid.code)
     for (const status of ['AVAILABLE', 'RENTED', 'MAINTENANCE']) {
       const saved = await request('POST', '', { ...valid, code: `SCOPE_${status}`, status }, [{}])
       assert.equal(saved.status, 201)
     }
     const scopeUnits = (await (await fetch(base)).json()).data.filter(unit => unit.code.startsWith('SCOPE_'))
     assert.deepEqual(new Set(scopeUnits.map(unit => unit.status)), new Set(['AVAILABLE', 'RENTED', 'MAINTENANCE']))
-    t.diagnostic('three active coded statuses publicly visible; legacy records preserved, protected, rejected as new values and manually reviewed')
+    t.diagnostic('three coded statuses publicly visible; invalid statuses and NULL code rejected; management protected')
     assert.equal((await request('PUT', `/${id}`, { ...valid, status: 'RENTED' })).data.status, 'RENTED')
     assert.equal((await request('PUT', `/${id}`, valid)).data.status, 'RENTED', 'editing catalog without status must preserve availability')
     t.diagnostic('unit statuses persist through edits and GET; invalid status rejected')

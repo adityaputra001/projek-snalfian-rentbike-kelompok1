@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="374.173228pt" viewBox="0 0 510.23622 374.173228" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T18:36:45.089660</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.173228
+L 510.23622 374.173228
+L 510.23622 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 150.23622 70.866142
+L 181.417323 70.866142
+" clip-path="url(#pfa13c4ef9c)" style="fill: none; stroke: #405e55; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 342.992126 70.866142
+L 374.173228 70.866142
+" clip-path="url(#pfa13c4ef9c)" style="fill: none; stroke: #405e55; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 436.535433 233.433071
+L 436.535433 257.952756
+" clip-path="url(#pfa13c4ef9c)" style="fill: none; stroke: #405e55; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 11.338583 42.519685
+L 150.23622 42.519685
+L 150.23622 125.716535
+L 11.338583 125.716535
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 181.417323 42.519685
+L 342.992126 42.519685
+L 342.992126 310.677165
+L 181.417323 310.677165
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 374.173228 42.519685
+L 498.897638 42.519685
+L 498.897638 138.047244
+L 374.173228 138.047244
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 11.338583 133.228346
+L 150.23622 133.228346
+L 150.23622 278.07874
+L 11.338583 278.07874
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 374.173228 150.23622
+L 498.897638 150.23622
+L 498.897638 233.433071
+L 374.173228 233.433071
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 374.173228 257.952756
+L 498.897638 257.952756
+L 498.897638 316.488189
+L 374.173228 316.488189
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 11.338583 283.464567
+L 150.23622 283.464567
+L 150.23622 342
+L 11.338583 342
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #ffffff; stroke: #58736a; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #142824; font: 700 15px 'DejaVu Sans'; text-anchor: start" x="11.338583" y="26.816228" transform="rotate(-0 11.338583 26.816228)">ERD Snalfian Rent Bike</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 11.338583 42.519685
+L 150.23622 42.519685
+L 150.23622 59.811024
+L 11.338583 59.811024
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 12.472441 59.811024
+L 149.102362 59.811024
+L 149.102362 72.141732
+L 12.472441 72.141732
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 12.472441 84.472441
+L 149.102362 84.472441
+L 149.102362 96.80315
+L 12.472441 96.80315
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 12.472441 109.133858
+L 149.102362 109.133858
+L 149.102362 121.464567
+L 12.472441 121.464567
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 181.417323 42.519685
+L 342.992126 42.519685
+L 342.992126 59.811024
+L 181.417323 59.811024
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 182.551181 59.811024
+L 341.858268 59.811024
+L 341.858268 72.141732
+L 182.551181 72.141732
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 182.551181 84.472441
+L 341.858268 84.472441
+L 341.858268 96.80315
+L 182.551181 96.80315
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 182.551181 109.133858
+L 341.858268 109.133858
+L 341.858268 121.464567
+L 182.551181 121.464567
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 182.551181 133.795276
+L 341.858268 133.795276
+L 341.858268 146.125984
+L 182.551181 146.125984
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 182.551181 146.125984
+L 341.858268 146.125984
+L 341.858268 158.456693
+L 182.551181 158.456693
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #dcefe5"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 182.551181 158.456693
+L 341.858268 158.456693
+L 341.858268 170.787402
+L 182.551181 170.787402
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 182.551181 183.11811
+L 341.858268 183.11811
+L 341.858268 195.448819
+L 182.551181 195.448819
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 182.551181 207.779528
+L 341.858268 207.779528
+L 341.858268 220.110236
+L 182.551181 220.110236
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 182.551181 232.440945
+L 341.858268 232.440945
+L 341.858268 244.771654
+L 182.551181 244.771654
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 182.551181 257.102362
+L 341.858268 257.102362
+L 341.858268 269.433071
+L 182.551181 269.433071
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 182.551181 281.76378
+L 341.858268 281.76378
+L 341.858268 294.094488
+L 182.551181 294.094488
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 374.173228 42.519685
+L 498.897638 42.519685
+L 498.897638 59.811024
+L 374.173228 59.811024
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 375.307087 59.811024
+L 497.76378 59.811024
+L 497.76378 72.141732
+L 375.307087 72.141732
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 375.307087 84.472441
+L 497.76378 84.472441
+L 497.76378 96.80315
+L 375.307087 96.80315
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 375.307087 109.133858
+L 497.76378 109.133858
+L 497.76378 121.464567
+L 375.307087 121.464567
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 11.338583 133.228346
+L 150.23622 133.228346
+L 150.23622 150.519685
+L 11.338583 150.519685
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 12.472441 150.519685
+L 149.102362 150.519685
+L 149.102362 162.850394
+L 12.472441 162.850394
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 12.472441 175.181102
+L 149.102362 175.181102
+L 149.102362 187.511811
+L 12.472441 187.511811
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 12.472441 199.84252
+L 149.102362 199.84252
+L 149.102362 212.173228
+L 12.472441 212.173228
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 12.472441 224.503937
+L 149.102362 224.503937
+L 149.102362 236.834646
+L 12.472441 236.834646
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 12.472441 249.165354
+L 149.102362 249.165354
+L 149.102362 261.496063
+L 12.472441 261.496063
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 374.173228 150.23622
+L 498.897638 150.23622
+L 498.897638 167.527559
+L 374.173228 167.527559
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 375.307087 167.527559
+L 497.76378 167.527559
+L 497.76378 179.858268
+L 375.307087 179.858268
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 375.307087 192.188976
+L 497.76378 192.188976
+L 497.76378 204.519685
+L 375.307087 204.519685
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 375.307087 216.850394
+L 497.76378 216.850394
+L 497.76378 229.181102
+L 375.307087 229.181102
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 374.173228 257.952756
+L 498.897638 257.952756
+L 498.897638 275.244094
+L 374.173228 275.244094
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 375.307087 275.244094
+L 497.76378 275.244094
+L 497.76378 287.574803
+L 375.307087 287.574803
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 375.307087 299.905512
+L 497.76378 299.905512
+L 497.76378 312.23622
+L 375.307087 312.23622
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 11.338583 283.464567
+L 150.23622 283.464567
+L 150.23622 300.755906
+L 11.338583 300.755906
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #214b3d; stroke: #214b3d; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 12.472441 300.755906
+L 149.102362 300.755906
+L 149.102362 313.086614
+L 12.472441 313.086614
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 12.472441 325.417323
+L 149.102362 325.417323
+L 149.102362 337.748031
+L 12.472441 337.748031
+z
+" clip-path="url(#pfa13c4ef9c)" style="fill: #f2f6f4"/>
+   </g>
+   <g id="text_2">
+    <text style="fill: #253d35; font: 8px 'DejaVu Sans'; text-anchor: start" x="11.338583" y="353.5" transform="rotate(-0 11.338583 353.5)">PK = primary key    FK = foreign key    UQ = UNIQUE    ? = boleh NULL</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #253d35; font: 700 8.1px 'DejaVu Sans'; text-anchor: start" x="11.338583" y="366.7" transform="rotate(-0 11.338583 366.7)">MotorcycleStatus   AVAILABLE  /  RENTED  /  MAINTENANCE</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="17.007874" y="53.648792" transform="rotate(-0 17.007874 53.648792)">Location</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="15.590551" y="67.769972" transform="rotate(-0 15.590551 67.769972)">PK</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="67.949331" transform="rotate(-0 33.165354 67.949331)">id</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="67.852753" transform="rotate(-0 145.984252 67.852753)">integer</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="15.590551" y="80.10068" transform="rotate(-0 15.590551 80.10068)">UQ</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="80.28004" transform="rotate(-0 33.165354 80.28004)">name</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="80.183462" transform="rotate(-0 145.984252 80.183462)">text</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="92.610748" transform="rotate(-0 33.165354 92.610748)">address</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="92.51417" transform="rotate(-0 145.984252 92.51417)">text</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="104.941457" transform="rotate(-0 33.165354 104.941457)">createdAt</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="104.844879" transform="rotate(-0 145.984252 104.844879)">timestamp(3)</text>
+   </g>
+   <g id="text_15">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="117.272166" transform="rotate(-0 33.165354 117.272166)">updatedAt</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="117.175588" transform="rotate(-0 145.984252 117.175588)">timestamp(3)</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="187.086614" y="53.613636" transform="rotate(-0 187.086614 53.613636)">Motorcycle</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="185.669291" y="67.769972" transform="rotate(-0 185.669291 67.769972)">PK</text>
+   </g>
+   <g id="text_19">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="67.949331" transform="rotate(-0 203.244094 67.949331)">id</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="67.852753" transform="rotate(-0 338.740157 67.852753)">integer</text>
+   </g>
+   <g id="text_21">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="80.28004" transform="rotate(-0 203.244094 80.28004)">name</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="80.183462" transform="rotate(-0 338.740157 80.183462)">text</text>
+   </g>
+   <g id="text_23">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="92.610748" transform="rotate(-0 203.244094 92.610748)">brand</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="92.51417" transform="rotate(-0 338.740157 92.51417)">text</text>
+   </g>
+   <g id="text_25">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="104.941457" transform="rotate(-0 203.244094 104.941457)">model</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="104.844879" transform="rotate(-0 338.740157 104.844879)">text</text>
+   </g>
+   <g id="text_27">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="117.272166" transform="rotate(-0 203.244094 117.272166)">category ?</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="117.175588" transform="rotate(-0 338.740157 117.175588)">text</text>
+   </g>
+   <g id="text_29">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="129.602874" transform="rotate(-0 203.244094 129.602874)">year ?</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="129.506296" transform="rotate(-0 338.740157 129.506296)">integer</text>
+   </g>
+   <g id="text_31">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="141.933583" transform="rotate(-0 203.244094 141.933583)">engineCc</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="141.837005" transform="rotate(-0 338.740157 141.837005)">integer</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="185.669291" y="154.084932" transform="rotate(-0 185.669291 154.084932)">UQ</text>
+   </g>
+   <g id="text_34">
+    <text style="font: 700 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="154.264292" transform="rotate(-0 203.244094 154.264292)">code</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="154.167714" transform="rotate(-0 338.740157 154.167714)">text ? NOT NULL</text>
+   </g>
+   <g id="text_36">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="166.595" transform="rotate(-0 203.244094 166.595)">pricePerDay</text>
+   </g>
+   <g id="text_37">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="166.498422" transform="rotate(-0 338.740157 166.498422)">numeric(12,2)</text>
+   </g>
+   <g id="text_38">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="178.925709" transform="rotate(-0 203.244094 178.925709)">weekendPrice ?</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="178.829131" transform="rotate(-0 338.740157 178.829131)">numeric(12,2)</text>
+   </g>
+   <g id="text_40">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="191.256418" transform="rotate(-0 203.244094 191.256418)">deposit ?</text>
+   </g>
+   <g id="text_41">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="191.15984" transform="rotate(-0 338.740157 191.15984)">numeric(12,2)</text>
+   </g>
+   <g id="text_42">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="203.587126" transform="rotate(-0 203.244094 203.587126)">description ?</text>
+   </g>
+   <g id="text_43">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="203.490548" transform="rotate(-0 338.740157 203.490548)">text</text>
+   </g>
+   <g id="text_44">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="215.917835" transform="rotate(-0 203.244094 215.917835)">imageUrl ?</text>
+   </g>
+   <g id="text_45">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="215.821257" transform="rotate(-0 338.740157 215.821257)">text</text>
+   </g>
+   <g id="text_46">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="228.248544" transform="rotate(-0 203.244094 228.248544)">usageMode ?</text>
+   </g>
+   <g id="text_47">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="228.151966" transform="rotate(-0 338.740157 228.151966)">text</text>
+   </g>
+   <g id="text_48">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="240.579252" transform="rotate(-0 203.244094 240.579252)">serviceArea ?</text>
+   </g>
+   <g id="text_49">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="240.482674" transform="rotate(-0 338.740157 240.482674)">text</text>
+   </g>
+   <g id="text_50">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="252.909961" transform="rotate(-0 203.244094 252.909961)">note ?</text>
+   </g>
+   <g id="text_51">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="252.813383" transform="rotate(-0 338.740157 252.813383)">text</text>
+   </g>
+   <g id="text_52">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="265.24067" transform="rotate(-0 203.244094 265.24067)">status</text>
+   </g>
+   <g id="text_53">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="265.144092" transform="rotate(-0 338.740157 265.144092)">MotorcycleStatus</text>
+   </g>
+   <g id="text_54">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="185.669291" y="277.392019" transform="rotate(-0 185.669291 277.392019)">FK</text>
+   </g>
+   <g id="text_55">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="277.571378" transform="rotate(-0 203.244094 277.571378)">locationId</text>
+   </g>
+   <g id="text_56">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="277.4748" transform="rotate(-0 338.740157 277.4748)">integer</text>
+   </g>
+   <g id="text_57">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="289.902087" transform="rotate(-0 203.244094 289.902087)">createdAt</text>
+   </g>
+   <g id="text_58">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="289.805509" transform="rotate(-0 338.740157 289.805509)">timestamp(3)</text>
+   </g>
+   <g id="text_59">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="203.244094" y="302.232796" transform="rotate(-0 203.244094 302.232796)">updatedAt</text>
+   </g>
+   <g id="text_60">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="338.740157" y="302.136218" transform="rotate(-0 338.740157 302.136218)">timestamp(3)</text>
+   </g>
+   <g id="text_61">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="379.84252" y="53.613636" transform="rotate(-0 379.84252 53.613636)">MotorcycleImage</text>
+   </g>
+   <g id="text_62">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="378.425197" y="67.769972" transform="rotate(-0 378.425197 67.769972)">PK</text>
+   </g>
+   <g id="text_63">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="67.949331" transform="rotate(-0 396 67.949331)">id</text>
+   </g>
+   <g id="text_64">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="67.852753" transform="rotate(-0 494.645669 67.852753)">integer</text>
+   </g>
+   <g id="text_65">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="378.425197" y="80.10068" transform="rotate(-0 378.425197 80.10068)">FK</text>
+   </g>
+   <g id="text_66">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="80.28004" transform="rotate(-0 396 80.28004)">motorcycleId</text>
+   </g>
+   <g id="text_67">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="80.183462" transform="rotate(-0 494.645669 80.183462)">integer</text>
+   </g>
+   <g id="text_68">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="92.610748" transform="rotate(-0 396 92.610748)">imageUrl</text>
+   </g>
+   <g id="text_69">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="92.51417" transform="rotate(-0 494.645669 92.51417)">text</text>
+   </g>
+   <g id="text_70">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="104.941457" transform="rotate(-0 396 104.941457)">isCover</text>
+   </g>
+   <g id="text_71">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="104.844879" transform="rotate(-0 494.645669 104.844879)">boolean</text>
+   </g>
+   <g id="text_72">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="117.272166" transform="rotate(-0 396 117.272166)">sortOrder</text>
+   </g>
+   <g id="text_73">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="117.175588" transform="rotate(-0 494.645669 117.175588)">integer</text>
+   </g>
+   <g id="text_74">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="129.602874" transform="rotate(-0 396 129.602874)">createdAt</text>
+   </g>
+   <g id="text_75">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="129.506296" transform="rotate(-0 494.645669 129.506296)">timestamp(3)</text>
+   </g>
+   <g id="text_76">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="17.007874" y="144.322297" transform="rotate(-0 17.007874 144.322297)">MotorcycleModel</text>
+   </g>
+   <g id="text_77">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="15.590551" y="158.478633" transform="rotate(-0 15.590551 158.478633)">PK</text>
+   </g>
+   <g id="text_78">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="158.657992" transform="rotate(-0 33.165354 158.657992)">id</text>
+   </g>
+   <g id="text_79">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="158.561414" transform="rotate(-0 145.984252 158.561414)">integer</text>
+   </g>
+   <g id="text_80">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="15.590551" y="170.809342" transform="rotate(-0 15.590551 170.809342)">UQ</text>
+   </g>
+   <g id="text_81">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="170.988701" transform="rotate(-0 33.165354 170.988701)">slug</text>
+   </g>
+   <g id="text_82">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="170.892123" transform="rotate(-0 145.984252 170.892123)">text</text>
+   </g>
+   <g id="text_83">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="183.31941" transform="rotate(-0 33.165354 183.31941)">brand</text>
+   </g>
+   <g id="text_84">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="183.222832" transform="rotate(-0 145.984252 183.222832)">text</text>
+   </g>
+   <g id="text_85">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="195.650118" transform="rotate(-0 33.165354 195.650118)">model</text>
+   </g>
+   <g id="text_86">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="195.55354" transform="rotate(-0 145.984252 195.55354)">text</text>
+   </g>
+   <g id="text_87">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="207.980827" transform="rotate(-0 33.165354 207.980827)">category</text>
+   </g>
+   <g id="text_88">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="207.884249" transform="rotate(-0 145.984252 207.884249)">text</text>
+   </g>
+   <g id="text_89">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="220.311536" transform="rotate(-0 33.165354 220.311536)">engineCc</text>
+   </g>
+   <g id="text_90">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="220.214958" transform="rotate(-0 145.984252 220.214958)">integer</text>
+   </g>
+   <g id="text_91">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="232.642244" transform="rotate(-0 33.165354 232.642244)">aliases</text>
+   </g>
+   <g id="text_92">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="232.545666" transform="rotate(-0 145.984252 232.545666)">text[]</text>
+   </g>
+   <g id="text_93">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="244.972953" transform="rotate(-0 33.165354 244.972953)">variantNote</text>
+   </g>
+   <g id="text_94">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="244.876375" transform="rotate(-0 145.984252 244.876375)">text</text>
+   </g>
+   <g id="text_95">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="257.303662" transform="rotate(-0 33.165354 257.303662)">sourceUrl</text>
+   </g>
+   <g id="text_96">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="257.207084" transform="rotate(-0 145.984252 257.207084)">text</text>
+   </g>
+   <g id="text_97">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="269.63437" transform="rotate(-0 33.165354 269.63437)">checkedAt</text>
+   </g>
+   <g id="text_98">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="269.537792" transform="rotate(-0 145.984252 269.537792)">timestamp(3)</text>
+   </g>
+   <g id="text_99">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="379.84252" y="161.365327" transform="rotate(-0 379.84252 161.365327)">AdminUser</text>
+   </g>
+   <g id="text_100">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="378.425197" y="175.486507" transform="rotate(-0 378.425197 175.486507)">PK</text>
+   </g>
+   <g id="text_101">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="175.665867" transform="rotate(-0 396 175.665867)">id</text>
+   </g>
+   <g id="text_102">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="175.569288" transform="rotate(-0 494.645669 175.569288)">integer</text>
+   </g>
+   <g id="text_103">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="378.425197" y="187.817216" transform="rotate(-0 378.425197 187.817216)">UQ</text>
+   </g>
+   <g id="text_104">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="187.996575" transform="rotate(-0 396 187.996575)">username</text>
+   </g>
+   <g id="text_105">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="187.899997" transform="rotate(-0 494.645669 187.899997)">text</text>
+   </g>
+   <g id="text_106">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="200.327284" transform="rotate(-0 396 200.327284)">passwordHash</text>
+   </g>
+   <g id="text_107">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="200.230706" transform="rotate(-0 494.645669 200.230706)">text</text>
+   </g>
+   <g id="text_108">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="380" y="212.657992">mustChangePassword</text>
+   </g>
+   <g id="text_109">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="212.561414" transform="rotate(-0 494.645669 212.561414)">boolean</text>
+   </g>
+   <g id="text_110">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="224.988701" transform="rotate(-0 396 224.988701)">createdAt</text>
+   </g>
+   <g id="text_111">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="224.892123" transform="rotate(-0 494.645669 224.892123)">timestamp(3)</text>
+   </g>
+   <g id="text_112">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="379.84252" y="269.081863" transform="rotate(-0 379.84252 269.081863)">AdminSession</text>
+   </g>
+   <g id="text_113">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="378.425197" y="283.203043" transform="rotate(-0 378.425197 283.203043)">PK</text>
+   </g>
+   <g id="text_114">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="283.382402" transform="rotate(-0 396 283.382402)">tokenHash</text>
+   </g>
+   <g id="text_115">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="283.285824" transform="rotate(-0 494.645669 283.285824)">text</text>
+   </g>
+   <g id="text_116">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="378.425197" y="295.533751" transform="rotate(-0 378.425197 295.533751)">FK</text>
+   </g>
+   <g id="text_117">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="295.713111" transform="rotate(-0 396 295.713111)">userId</text>
+   </g>
+   <g id="text_118">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="295.616532" transform="rotate(-0 494.645669 295.616532)">integer</text>
+   </g>
+   <g id="text_119">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="396" y="308.043819" transform="rotate(-0 396 308.043819)">expiresAt</text>
+   </g>
+   <g id="text_120">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="494.645669" y="307.947241" transform="rotate(-0 494.645669 307.947241)">timestamp(3)</text>
+   </g>
+   <g id="text_121">
+    <text style="fill: #ffffff; font: 700 9px 'DejaVu Sans'; text-anchor: start" x="17.007874" y="294.558517" transform="rotate(-0 17.007874 294.558517)">AdminLoginThrottle</text>
+   </g>
+   <g id="text_122">
+    <text style="fill: #1c5440; font: 700 6.5px 'DejaVu Sans'; text-anchor: start" x="15.590551" y="308.714854" transform="rotate(-0 15.590551 308.714854)">PK</text>
+   </g>
+   <g id="text_123">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="308.894213" transform="rotate(-0 33.165354 308.894213)">key</text>
+   </g>
+   <g id="text_124">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="308.797635" transform="rotate(-0 145.984252 308.797635)">text</text>
+   </g>
+   <g id="text_125">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="321.224922" transform="rotate(-0 33.165354 321.224922)">attempts</text>
+   </g>
+   <g id="text_126">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="321.128344" transform="rotate(-0 145.984252 321.128344)">integer</text>
+   </g>
+   <g id="text_127">
+    <text style="font: 7.15px 'DejaVu Sans'; text-anchor: start" x="33.165354" y="333.55563" transform="rotate(-0 33.165354 333.55563)">expiresAt</text>
+   </g>
+   <g id="text_128">
+    <text style="fill: #344640; font: 6.8px 'DejaVu Sans'; text-anchor: end" x="145.984252" y="333.459052" transform="rotate(-0 145.984252 333.459052)">timestamp(3)</text>
+   </g>
+   <g id="text_129">
+    <text style="fill: #29473e; font: 700 7.1px 'DejaVu Sans'; text-anchor: middle" x="156.472441" y="66.589078" transform="rotate(-0 156.472441 66.589078)">1</text>
+   </g>
+   <g id="text_130">
+    <text style="fill: #29473e; font: 700 7.1px 'DejaVu Sans'; text-anchor: middle" x="172.346457" y="81.329235" transform="rotate(-0 172.346457 81.329235)">0..N</text>
+   </g>
+   <g id="text_131">
+    <text style="fill: #29473e; font: 700 7.1px 'DejaVu Sans'; text-anchor: middle" x="349.228346" y="66.589078" transform="rotate(-0 349.228346 66.589078)">1</text>
+   </g>
+   <g id="text_132">
+    <text style="fill: #29473e; font: 700 7.1px 'DejaVu Sans'; text-anchor: middle" x="365.102362" y="81.329235" transform="rotate(-0 365.102362 81.329235)">0..N</text>
+   </g>
+   <g id="text_133">
+    <text style="fill: #29473e; font: 700 7.1px 'DejaVu Sans'; text-anchor: middle" x="428.031496" y="242.478841" transform="rotate(-0 428.031496 242.478841)">1</text>
+   </g>
+   <g id="text_134">
+    <text style="fill: #29473e; font: 700 7.1px 'DejaVu Sans'; text-anchor: middle" x="453.543307" y="251.407975" transform="rotate(-0 453.543307 251.407975)">0..N</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfa13c4ef9c">
+   <rect x="0" y="0" width="510.23622" height="374.173228"/>
+  </clipPath>
+ </defs>
+</svg>

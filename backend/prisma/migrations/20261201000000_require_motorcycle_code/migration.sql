@@ -1,0 +1,1 @@
+ALTER TABLE "Motorcycle" ALTER COLUMN "code" SET NOT NULL;

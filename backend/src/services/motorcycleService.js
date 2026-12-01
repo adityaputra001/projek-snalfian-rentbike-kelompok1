@@ -20,7 +20,7 @@ function toMotorcycleResponse(motorcycle) {
 
 async function getAllMotorcycles(managed = false) {
   const motorcycles = await prisma.motorcycle.findMany({
-    ...(managed ? {} : { where: { status: { in: activeMotorcycleStatuses }, code: { not: null }, NOT: { code: '' } } }),
+    ...(managed ? {} : { where: { status: { in: activeMotorcycleStatuses }, code: { not: '' } } }),
     include, orderBy: { createdAt: 'desc' },
   })
   return motorcycles.filter(unit => managed || unit.code?.trim()).map(toMotorcycleResponse)

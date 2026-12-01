@@ -1,0 +1,96 @@
+// Gambar 3.4. Sumber: backend/prisma/schema.prisma setelah revisi 19.
+Project SnalfianRentBike {
+  database_type: 'PostgreSQL'
+}
+
+Enum MotorcycleStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+}
+
+Table Location {
+  "id" integer [pk, not null, increment]
+  "name" text [not null, unique]
+  "address" text [not null]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  "updatedAt" timestamp(3) [not null]
+}
+
+Table Motorcycle {
+  "id" integer [pk, not null, increment]
+  "name" text [not null]
+  "brand" text [not null]
+  "model" text [not null]
+  "category" text [null]
+  "year" integer [null]
+  "engineCc" integer [not null]
+  "code" text [not null, unique]
+  "pricePerDay" numeric(12,2) [not null]
+  "weekendPrice" numeric(12,2) [null]
+  "deposit" numeric(12,2) [null]
+  "description" text [null]
+  "imageUrl" text [null]
+  "usageMode" text [null]
+  "serviceArea" text [null]
+  "note" text [null]
+  "status" MotorcycleStatus [not null, default: 'AVAILABLE']
+  "locationId" integer [not null]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  "updatedAt" timestamp(3) [not null]
+}
+
+Table MotorcycleImage {
+  "id" integer [pk, not null, increment]
+  "motorcycleId" integer [not null]
+  "imageUrl" text [not null]
+  "isCover" boolean [not null, default: false]
+  "sortOrder" integer [not null, default: 0]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table MotorcycleModel {
+  "id" integer [pk, not null, increment]
+  "slug" text [not null, unique]
+  "brand" text [not null]
+  "model" text [not null]
+  "category" text [not null]
+  "engineCc" integer [not null]
+  "aliases" text[] [not null]
+  "variantNote" text [not null, default: '']
+  "sourceUrl" text [not null]
+  "checkedAt" timestamp(3) [not null]
+  indexes {
+    (brand, model) [name: 'MotorcycleModel_brand_model_idx']
+  }
+  checks {
+    `"engineCc" > 0` [name: 'MotorcycleModel_engineCc_check']
+  }
+}
+
+Table AdminUser {
+  "id" integer [pk, not null, increment]
+  "username" text [not null, unique]
+  "passwordHash" text [not null]
+  "mustChangePassword" boolean [not null, default: false]
+  "createdAt" timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table AdminSession {
+  "tokenHash" text [pk, not null]
+  "userId" integer [not null]
+  "expiresAt" timestamp(3) [not null]
+  indexes {
+    "expiresAt" [name: 'AdminSession_expiresAt_idx']
+  }
+}
+
+Table AdminLoginThrottle {
+  "key" text [pk, not null]
+  "attempts" integer [not null]
+  "expiresAt" timestamp(3) [not null]
+}
+
+Ref Motorcycle_locationId_fkey: Motorcycle.locationId > Location.id [delete: restrict, update: cascade]
+Ref MotorcycleImage_motorcycleId_fkey: MotorcycleImage.motorcycleId > Motorcycle.id [delete: cascade, update: cascade]
+Ref AdminSession_userId_fkey: AdminSession.userId > AdminUser.id [delete: cascade, update: cascade]

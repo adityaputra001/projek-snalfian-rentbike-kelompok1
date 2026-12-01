@@ -11,3 +11,4 @@ uploads/
 *.pfx
 backend/.admin-initial.local
 docs/erd/_preview.png
+/backend/.local-backups/
